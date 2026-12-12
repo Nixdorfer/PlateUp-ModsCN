@@ -20,7 +20,7 @@ namespace ModsCN;
 /// Optional: --modscn-selftest-wait=SECONDS (delay after the game data is ready, default 20),
 /// --modscn-selftest-quit (quit the game when done).
 /// </summary>
-public class SelfTest : MonoBehaviour
+public partial class SelfTest : MonoBehaviour
 {
 	public const string Argument = "--modscn-selftest";
 
@@ -181,6 +181,7 @@ public class SelfTest : MonoBehaviour
 		Step("fonts", CheckFonts);
 		yield return Capture("menus_zh", MenuSamples());
 		yield return Capture("info_cards_zh", CardSamples());
+		yield return CaptureRealMenus();
 		SetLocale(Locale.ChineseTraditional);
 		yield return null;
 		Step("traditional", CheckTraditional);
@@ -365,8 +366,16 @@ public class SelfTest : MonoBehaviour
 			{
 				foreach (MethodInfo method in type.GetMethods(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
 				{
-					if (method.IsAbstract || method.ContainsGenericParameters || method.GetMethodBody() == null)
+					try
 					{
+						if (method.IsAbstract || method.ContainsGenericParameters || method.GetMethodBody() == null)
+						{
+							continue;
+						}
+					}
+					catch (Exception)
+					{
+						// A method whose body references an assembly that is not installed (e.g. Microsoft.Bcl.HashCode).
 						continue;
 					}
 					List<HarmonyLib.CodeInstruction> code;
@@ -414,7 +423,7 @@ public class SelfTest : MonoBehaviour
 		{
 			return false;
 		}
-		if (text.IndexOf(' ') < 0 && (text.IndexOf('_') >= 0 || text.IndexOf('.') >= 0 || text.IndexOf(':') >= 0))
+		if (text.IndexOf(' ') < 0 && (text.IndexOf('_') >= 0 || text.IndexOf('.') >= 0 || text.IndexOf(':') >= 0 || IsCompoundName(text)))
 		{
 			return false;
 		}
@@ -446,9 +455,16 @@ public class SelfTest : MonoBehaviour
 	private void CheckGameData()
 	{
 		Check("modded game data translated", GdoLocaliser.Translated.Count > 0 || !Tr.Mods.Any((ModTable m) => m.File.OfKind("gdo").Any()), GdoLocaliser.Translated.Count + " objects: " + string.Join(", ", GdoLocaliser.Translated.Values.Take(10).ToArray()));
-		if (GdoLocaliser.Untranslated.Count > 0)
+		// Only objects a mod added count; vanilla objects whose Chinese entry is the English one (the game ships
+		// a few process names untranslated) are listed separately and are left alone by design.
+		HashSet<int> modded = ModdedGdoIds();
+		List<string> moddedMissing = GdoLocaliser.Untranslated.Where((KeyValuePair<string, int> p) => modded == null || modded.Contains(p.Value)).Select((KeyValuePair<string, int> p) => p.Key).ToList();
+		List<string> vanillaMissing = GdoLocaliser.Untranslated.Where((KeyValuePair<string, int> p) => modded != null && !modded.Contains(p.Value)).Select((KeyValuePair<string, int> p) => p.Key).ToList();
+		Info("modded game data objects (KitchenLib registry): " + (modded == null ? "unknown" : modded.Count.ToString()));
+		Info("modded game data texts without Chinese (" + moddedMissing.Count + ")" + (moddedMissing.Count > 0 ? ": " + string.Join(" | ", moddedMissing.Take(40).Select(Short).ToArray()) : ""));
+		if (vanillaMissing.Count > 0)
 		{
-			Info("modded game data texts without Chinese (" + GdoLocaliser.Untranslated.Count + "): " + string.Join(" | ", GdoLocaliser.Untranslated.Take(40).Select(Short).ToArray()));
+			Info("vanilla game data texts the game itself has no Chinese for (not touched, " + vanillaMissing.Count + "): " + string.Join(" | ", vanillaMissing.Take(12).Select(Short).ToArray()));
 		}
 		if (GdoLocaliser.Failed.Count > 0)
 		{
@@ -458,6 +474,25 @@ public class SelfTest : MonoBehaviour
 		{
 			Info("info card zh: " + line.Replace("\n", " / "));
 		}
+	}
+
+	/// <summary>Ids of the game data objects registered through KitchenLib (null when KitchenLib is absent).</summary>
+	private static HashSet<int> ModdedGdoIds()
+	{
+		Type registry = HarmonyLib.AccessTools.TypeByName("KitchenLib.Customs.CustomGDO");
+		if (!(HarmonyLib.AccessTools.Field(registry, "GDOs")?.GetValue(null) is System.Collections.IDictionary dictionary))
+		{
+			return null;
+		}
+		HashSet<int> ids = new HashSet<int>();
+		foreach (object key in dictionary.Keys)
+		{
+			if (key is int id)
+			{
+				ids.Add(id);
+			}
+		}
+		return ids;
 	}
 
 	private void CheckPages()

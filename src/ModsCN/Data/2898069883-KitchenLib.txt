@@ -9,7 +9,7 @@ Mod Achievements	模组成就
 User Options	用户选项
 Developer Options	开发者选项
 Spawn Local Dishes (Requires Restart)	生成本地菜品（需重启）
-Merge with Preference System (Requires Restart)	并入 Preference System（需重启）
+Merge with Preference System (Requires Restart)	并入 PreferenceSystem（需重启）
 Cosmetic Selector X	外观选择器列数
 Cosmetic Selector Y	外观选择器行数
 Achievement Notification Theme (Requires Restart)	成就通知样式（需重启）

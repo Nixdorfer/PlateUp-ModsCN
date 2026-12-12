@@ -21,7 +21,8 @@ internal static class GdoLocaliser
 	/// <summary>GDO id -> English name of the objects that got a Chinese entry (self-test).</summary>
 	public static readonly Dictionary<int, string> Translated = new Dictionary<int, string>();
 
-	public static readonly HashSet<string> Untranslated = new HashSet<string>();
+	/// <summary>"name: text" of game data texts that got no Chinese -> id of their object (self-test).</summary>
+	public static readonly Dictionary<string, int> Untranslated = new Dictionary<string, int>();
 
 	/// <summary>Game data objects whose translation threw and was skipped (self-test).</summary>
 	public static readonly HashSet<string> Failed = new HashSet<string>();
@@ -197,7 +198,7 @@ internal static class GdoLocaliser
 			}
 			else if (target == Locale.ChineseSimplified)
 			{
-				Untranslated.Add(gdo.name + ": " + text.Replace("\n", " "));
+				Untranslated[gdo.name + ": " + text.Replace("\n", " ")] = gdo.ID;
 			}
 		}
 		if (translated == 0)

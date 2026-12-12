@@ -239,7 +239,7 @@ internal static class LiteralPatcher
 					break;
 				}
 			}
-			if (owner == null || UsedAsKey(list, i))
+			if (owner == null || UsedAsKey(list, i, original))
 			{
 				continue;
 			}
@@ -254,8 +254,13 @@ internal static class LiteralPatcher
 		return result;
 	}
 
-	/// <summary>True when the string feeds a comparison or lookup within the next two instructions.</summary>
-	private static bool UsedAsKey(List<CodeInstruction> list, int index)
+	/// <summary>
+	/// True when the string feeds a comparison or lookup within the next instructions. The look-ahead stops at
+	/// a store through an out/ref parameter: then the string is no longer the argument of a later call (e.g. the
+	/// Debug.Log of the next statement). A static field written outside a static
+	/// constructor is a key only when its name does not look like a displayed message.
+	/// </summary>
+	private static bool UsedAsKey(List<CodeInstruction> list, int index, MethodBase original)
 	{
 		for (int k = index + 1; k <= index + 3 && k < list.Count; k++)
 		{
@@ -264,9 +269,40 @@ internal static class LiteralPatcher
 			{
 				return KeepFor.Contains(called.Name);
 			}
-			if (next.opcode == OpCodes.Stsfld || next.opcode == OpCodes.Ret)
+			if (next.opcode == OpCodes.Stsfld)
 			{
-				return next.opcode == OpCodes.Stsfld;
+				return original is ConstructorInfo || !(next.operand is FieldInfo field) || !LooksLikeMessageField(field.Name);
+			}
+			if (next.opcode == OpCodes.Ret)
+			{
+				return false;
+			}
+			if (IsStore(next.opcode))
+			{
+				return false;
+			}
+		}
+		return false;
+	}
+
+	private static bool IsStore(OpCode opcode)
+	{
+		string name = opcode.Name;
+		// Only stores through out/ref parameters end the look-ahead: a local or instance field may still be
+		// compared right after (s = "X"; if (s == y)), so those keep the old behaviour.
+		return name.StartsWith("stind", StringComparison.Ordinal) || name.StartsWith("starg", StringComparison.Ordinal);
+	}
+
+	private static readonly string[] MessageFieldWords = new string[6] { "message", "error", "status", "notice", "hint", "label" };
+
+	private static bool LooksLikeMessageField(string name)
+	{
+		string lower = name.ToLowerInvariant();
+		for (int i = 0; i < MessageFieldWords.Length; i++)
+		{
+			if (lower.Contains(MessageFieldWords[i]))
+			{
+				return true;
 			}
 		}
 		return false;

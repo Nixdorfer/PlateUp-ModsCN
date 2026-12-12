@@ -431,7 +431,7 @@ YardSale 庭院甩卖选项	YardSale 庭院甩賣選項
 干货供应	乾貨供應
 平均评分	平均評分
 平面图预览	平面圖預覽
-并入 Preference System（需重启）	併入 Preference System（需重啟）
+并入 PreferenceSystem（需重启）	併入 PreferenceSystem（需重啟）
 库存不足	庫存不足
 库存不足：	庫存不足：
 库存和价格每日更新。标准订单随机 3–5 天送达。加急需额外付费，立即到货。	庫存和價格每日更新。標準訂單隨機 3–5 天送達。加急需額外付費，立即到貨。
