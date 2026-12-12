@@ -25,6 +25,7 @@ All rights to these mods and their texts belong to their authors. This mod only 
 | Auto Open Envelopes | Scooom | [3807253908](https://steamcommunity.com/sharedfiles/filedetails/?id=3807253908) | Settings menu / 设置菜单 | `3807253908-AutoOpenEnvelopes.txt` |
 | YardSale | SNG Supergirl | [3779612764](https://steamcommunity.com/sharedfiles/filedetails/?id=3779612764) | Settings menu, end-of-day income row / 设置菜单、日结收入行 | `3779612764-YardSale.txt` |
 | Rigged Upgrades! | Lil Wee Wee | [3788205656](https://steamcommunity.com/sharedfiles/filedetails/?id=3788205656) | Preferred-upgrade picker tooltip / 指定升级选择器的提示 | `3788205656-RiggedUpgrades.txt` |
+| Kitchen Designer+ | Reo (fork of Kitchen Designer by Ondřej Nepožitek / 基于 Ondřej Nepožitek 的 Kitchen Designer) | [3777146749](https://steamcommunity.com/sharedfiles/filedetails/?id=3777146749) | Main-menu button, the designer window (design code, options, export) and its design-code error messages / 主菜单按钮、设计器窗口（设计码、选项、导出）及设计码报错提示 | `3777146749-KitchenDesignerPlus.txt` |
 | FriendOS | Wuqqers ("omere") | [3833117255](https://steamcommunity.com/sharedfiles/filedetails/?id=3833117255) | Desktop, start menu, staff & hiring, shop, BrassBowl, market, delivery, reviews, business, branches, expansion, camera, help, co-op permissions, status messages, its 6 built-in web pages and its 2 game-data objects (~1100 texts) / 桌面、开始菜单、员工与招聘、商店、BrassBowl、市场、外卖、评价、经营、分店、扩建、相机、帮助、联机权限、状态消息、6 个内置网页和 2 个游戏数据对象（约 1100 条） | `3833117255-FriendOS.txt` |
 
 Checked, nothing to translate / 已检查，无需翻译:
@@ -50,11 +51,15 @@ Checked, nothing to translate / 已检查，无需翻译:
 |---|---|---|
 | Mod menus (PreferenceSystem, KitchenLib, CountUp!, Auto Open Envelopes, YardSale) / mod 菜单 | English only, also when the game is Chinese / 只有英文，游戏为中文时也一样 | Chinese labels, buttons, options, headings and page numbers. Translated at the menu element only, so the mods' own logic still sees English (PreferenceSystem compares English labels)<br>标签、按钮、选项、标题、页码均为中文。只在菜单元素上翻译，mod 自身逻辑看到的仍是英文（PreferenceSystem 会比较英文标签） |
 | Mod game data (FriendOS Staff Terminal, Staff wages) / mod 游戏数据 | English shown for Chinese (KitchenLib copies English into every missing language) / 中文界面下显示英文（KitchenLib 会把英文复制到所有缺失语言） | Own Chinese entry added only where the mod has none; a mod's own Chinese is never replaced. Re-applied on every language change<br>只在 mod 没有中文时添加中文条目，从不覆盖 mod 自带的中文；每次切换语言都会重新应用 |
+| Kitchen Designer+ | English only (IMGUI window, main-menu button, error messages) / 只有英文（IMGUI 窗口、主菜单按钮、报错提示） | Chinese window, button and error messages; the design code itself, log lines and the texts the mod compares stay English<br>窗口、按钮和报错提示为中文；设计码本身、日志以及 mod 用于比较的文字保持英文 |
 | FriendOS | English or Turkish (its own setting) / 英语或土耳其语（自带设置） | Its English side is shown in Chinese while the game is Chinese; Turkish is left alone. Keys, helper parameters, text pieces and web pages are translated by exact match only; words the mod also uses as ids (e.g. "Delivery", "All") are translated only where they are displayed<br>游戏为中文时，其英文显示为中文；土耳其语不变。键值、界面函数参数、文字片段和网页都只按完全匹配翻译；mod 同时用作 ID 的词（如 "Delivery"、"All"）只在显示处翻译 |
-| Fonts / 字体 | Mod fonts (e.g. FriendOS's Segoe UI) have no Chinese glyphs / mod 字体（如 FriendOS 的 Segoe UI）没有中文字形 | A Chinese system font (Microsoft YaHei, …) is added as TextMeshPro fallback while the game is Chinese<br>游戏为中文时，把中文系统字体（微软雅黑等）加为 TextMeshPro 后备字体 |
+| FriendOS texts glued from pieces / FriendOS 拼接文字 | "Day " + n, "All staff slots are full for Day " + n + "." … | Rewritten as a whole sentence at display time in Chinese word order ("第 5 天", "第 5 天的员工名额已满。"), role names included; the pieces themselves are not translated<br>在显示时按中文语序整句改写（「第 5 天」「第 5 天的员工名额已满。」），职位名一并翻译；不再逐段翻译 |
+| FriendOS branch names / FriendOS 分店名 | "Branch 2", stored in the save / 「Branch 2」，写进存档 | Created and saved in English as before; only shown as「分店 2」<br>仍以英文创建并存档；只在显示时显示为「分店 2」 |
+| FriendOS co-op messages / FriendOS 联机消息 | The host sends result texts to guests / 主机把结果文字发给访客 | The host always sends them in the mod's own language; each guest translates them on receipt in its own game language<br>主机始终用 mod 原语言发送；访客收到后按自己的游戏语言翻译 |
+| Fonts / 字体 | Mod fonts (e.g. FriendOS's Segoe UI) have no Chinese glyphs / mod 字体（如 FriendOS 的 Segoe UI）没有中文字形 | A Chinese system font file (Microsoft YaHei `msyh.ttc`, …, found via `Font.GetPathsToOSFonts`) is loaded and added as TextMeshPro fallback while the game is Chinese; a font is used only after it really produced Chinese glyphs<br>游戏为中文时，加载中文系统字体文件（微软雅黑 `msyh.ttc` 等，经 `Font.GetPathsToOSFonts` 查找）作为 TextMeshPro 后备字体；只有确实能生成中文字形的字体才会被采用 |
 | Traditional Chinese / 繁体中文 | — | Same texts converted with zhconv (zh-tw), used when the game is set to 繁體中文 / 同一套译文经 zhconv（zh-tw）转换，在游戏设为繁體中文时使用 |
 | Updated or missing mods / mod 更新或缺失 | — | Mods that are not installed, or texts no longer found, are skipped and logged once; nothing breaks / 未安装的 mod 或已找不到的文字会被跳过并只记录一次日志，不会出错 |
-| Performance / 性能 | — | Dictionary lookups only, no per-frame work; string literals are swapped once at patch time / 只做字典查找，无逐帧开销；字符串常量在打补丁时一次替换 |
+| Performance / 性能 | — | Dictionary lookups only, no per-frame work; string literals are swapped once at patch time; a web page served again unchanged is taken from a cache / 只做字典查找，无逐帧开销；字符串常量在打补丁时一次替换；内容不变的网页直接取缓存 |
 
 ## How it works / 原理
 
@@ -64,7 +69,10 @@ Checked, nothing to translate / 已检查，无需翻译:
 | `[literal Type.Prefix]` | Transpiler wraps `ldstr "English"` in the listed types (skipped when the literal feeds a comparison, lookup or log) / 转译器包装指定类型中的字符串常量（用于比较、查找或日志时跳过） | Hard-coded UI text / 写死的界面文字 |
 | `[key Type:Method]` | Postfix on the mod's lookup method / 后置补丁 | FriendOS `FriendOSLocalization.Text/Role/Trait` |
 | `[param Type:Method=i]` | Prefix on the mod's UI helpers, display parameter only / 只改显示参数 | FriendOS `Text(…, text)`, `Loc`, `ShowWindow`, … |
-| `[html Type:Method]` | Prefix on the page writer, `text/html` only / 只处理网页 | FriendOS web pages |
+| `[regex]` | Tried after the exact texts at the mod's display hooks; `$1` groups are translated too / 在显示挂钩处、完全匹配之后尝试；`$1` 分组也会翻译 | FriendOS "Day " + n, hire messages / FriendOS 天数、招聘提示 |
+| `[out Type:Method=i]` | Postfix on an `out string` message / 后置补丁改 `out` 消息 | FriendOS `TryHire(…, out message)` |
+| `[suppress Type:Method]`, `[result Type:Method=Field]` | No translation while the host builds texts for guests; the guest translates the received field / 主机为访客生成文字时不翻译，访客翻译收到的字段 | FriendOS co-op roster / FriendOS 联机名单 |
+| `[html Type:Method]`, `[htmlraw Type:Method]` | Prefix on the page writer, `text/html` only; `htmlraw` = exact code snippets / 只处理网页；`htmlraw` 为精确代码片段 | FriendOS web pages |
 | `[gdo]` | `GameDataConstructor.BuildGameData` + `GameData.ReLocalise` | Modded game-data names and descriptions / mod 游戏数据名称与描述 |
 
 Tables are UTF-8 text files in `src/ModsCN/Data/` (`English<TAB>中文`, `\n` for line breaks), embedded in the DLL. After editing, run `python tools/gen_hant.py` (needs `pip install zhconv`) to refresh the Traditional map.
@@ -87,7 +95,7 @@ Every push to `main` builds the DLL and publishes it as a GitHub Release (`build
 |---|---|
 | Who can use it / 谁能用 | Every player, independently and without anyone's approval: translation happens on each player's own machine and follows that player's own game language / 每个玩家各自使用，无需他人同意：翻译在各自电脑上进行，跟随各自的游戏语言 |
 | Requirement / 要求 | None. Players without this mod simply see English / 无。未安装的玩家照常看到英文 |
-| Note / 说明 | FriendOS status messages created on the host are sent to guests as text, so a guest may see them in the host's language / FriendOS 在主机上生成的状态消息以文字形式发给访客，访客看到的可能是主机的语言 |
+| Mixed languages / 混合语言 | FriendOS messages the host creates for a guest are sent in the mod's own language and translated by the guest's copy of this mod, so a Chinese host never forces Chinese on an English guest / FriendOS 主机为访客生成的消息以 mod 原语言发送，由访客自己的本 mod 翻译，中文主机不会让英文访客看到中文 |
 
 ## Tests / 测试
 
@@ -95,11 +103,11 @@ Every push to `main` builds the DLL and publishes it as a GitHub Release (`build
 dotnet run --project tests/OfflineTests
 ```
 
-Offline: every table parses and validates (no empty sides, same `{n}` placeholders, same rich-text tags and line breaks, leading spaces of text pieces, patterns compile, web texts contain no quotes), CRLF, `_hant.txt` is current; plus unit checks of the pattern matcher and the web-page replacer.
-In-game self-test: start the game with `--modscn-selftest` (optional `--modscn-selftest-wait=SECONDS`, `--modscn-selftest-quit`). It writes `result.txt` and screenshots to `D:/Proj/PlateUp/_test/ModsCN/`: per-mod hook counts, texts no longer found, FriendOS key placeholders against the mod's own English, menu / game-data / web-page translation, Chinese font coverage, Traditional and English checks. Without the argument it does nothing.
+Offline: every table parses and validates (no empty sides, same `{n}` placeholders, same rich-text tags and line breaks, leading spaces of text pieces, patterns and regex rules compile, web texts contain no quotes), CRLF, `_hant.txt` is current; plus unit checks of the pattern matcher, the regex rules and the web-page replacer.
+In-game self-test: start the game with `--modscn-selftest` (optional `--modscn-selftest-wait=SECONDS`, `--modscn-selftest-quit`). It writes `result.txt` and screenshots to `D:/Proj/PlateUp/_test/ModsCN/`: per-mod hook counts, texts no longer found, the menu texts each mod passes to PreferenceSystem / KitchenLib / vanilla menu builders (read from its code) that are still untranslated, FriendOS key placeholders against the mod's own English, regex / co-op hooks, menu / game-data / web-page translation, Chinese font coverage, Traditional and English checks. The screenshots are drawn sample cards of translated texts, not the live mod menus (those are checked in the game itself). Without the argument it does nothing.
 
-离线测试：检查所有翻译表能解析且有效（两侧非空、`{n}` 占位符一致、富文本标签和换行一致、文字片段的前导空格、模式可编译、网页文字不含引号）、CRLF、`_hant.txt` 为最新，并对模式匹配和网页替换做单元检查。
-游戏内自检：启动参数加 `--modscn-selftest`，结果与截图写入 `D:/Proj/PlateUp/_test/ModsCN/`；不加参数时完全不运行。
+离线测试：检查所有翻译表能解析且有效（两侧非空、`{n}` 占位符一致、富文本标签和换行一致、文字片段的前导空格、模式和正则规则可编译、网页文字不含引号）、CRLF、`_hant.txt` 为最新，并对模式匹配、正则规则和网页替换做单元检查。
+游戏内自检：启动参数加 `--modscn-selftest`，结果与截图写入 `D:/Proj/PlateUp/_test/ModsCN/`；会从各 mod 代码中找出传给菜单构建函数但仍未翻译的文字。截图是译文样例卡片，不是实际 mod 菜单。不加参数时完全不运行。
 
 ## Install / 安装
 

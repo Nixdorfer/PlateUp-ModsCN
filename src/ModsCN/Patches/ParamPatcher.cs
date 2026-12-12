@@ -10,29 +10,21 @@ namespace ModsCN.Patches;
 /// For a mod's own UI helpers (e.g. FriendOS: <c>Text(parent, name, text, ...)</c>): a prefix translates the
 /// given string parameters by exact match. Section header: <c>[param Namespace.Type:Method=2 Type:Other/2=0,1]</c>
 /// ("/2" = only the overload with two parameters).
-/// The lookup uses the section's entries plus all of the mod's [literal] entries. Short words that are also used as
-/// ids (app names, categories) belong here, not in [literal], because only the display parameter is touched.
+/// The lookup is the mod's <see cref="ModLookup"/>: its [literal]/[param]/[out]/[result] texts, then its [regex] rules.
+/// Short words that are also used as ids (app names, categories) belong here, not in [literal], because only the
+/// display parameter is touched.
 /// </summary>
 internal static class ParamPatcher
 {
-	private static readonly Dictionary<MethodBase, Dictionary<string, string[]>> Maps = new Dictionary<MethodBase, Dictionary<string, string[]>>();
+	private static readonly Dictionary<MethodBase, ModLookup> Maps = new Dictionary<MethodBase, ModLookup>();
 
 	public static void Apply(Harmony harmony)
 	{
 		foreach (ModTable mod in Tr.Mods)
 		{
-			Dictionary<string, string[]> map = null;
 			foreach (TableSection section in mod.File.OfKind("param"))
 			{
-				if (map == null)
-				{
-					map = new Dictionary<string, string[]>();
-					foreach (TableSection literal in mod.File.OfKind("literal"))
-					{
-						Add(map, literal);
-					}
-				}
-				Add(map, section);
+				ModLookup map = mod.Lookup;
 				foreach (string target in section.Scope.Split(new char[1] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
 				{
 					PatchTarget(harmony, mod, target, map);
@@ -41,15 +33,7 @@ internal static class ParamPatcher
 		}
 	}
 
-	private static void Add(Dictionary<string, string[]> map, TableSection section)
-	{
-		foreach (KeyValuePair<string, string> entry in section.Entries)
-		{
-			map[entry.Key] = new string[2] { entry.Value, Tr.ToHant(entry.Value) };
-		}
-	}
-
-	private static void PatchTarget(Harmony harmony, ModTable mod, string target, Dictionary<string, string[]> map)
+	private static void PatchTarget(Harmony harmony, ModTable mod, string target, ModLookup map)
 	{
 		int colon = target.LastIndexOf(':');
 		int eq = target.IndexOf('=', Math.Max(colon, 0));
@@ -121,11 +105,15 @@ internal static class ParamPatcher
 
 	private static void Translate(MethodBase method, ref string text)
 	{
-		if (text == null || text.Length == 0 || !Tr.Chinese || !Maps.TryGetValue(method, out Dictionary<string, string[]> map) || !map.TryGetValue(text, out string[] value))
+		if (text == null || text.Length == 0 || !Tr.Chinese || !Maps.TryGetValue(method, out ModLookup map))
 		{
 			return;
 		}
-		text = Tr.Traditional ? value[1] : value[0];
+		string translated = map.Translate(text, Tr.Traditional);
+		if (translated != null)
+		{
+			text = translated;
+		}
 	}
 
 	private static void Prefix0(MethodBase __originalMethod, ref string __0)

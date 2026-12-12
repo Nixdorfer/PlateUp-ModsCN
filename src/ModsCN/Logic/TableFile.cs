@@ -7,7 +7,7 @@ namespace ModsCN.Logic;
 /// <summary>One section of a translation table, e.g. <c>[menu]</c> or <c>[literal KitchenRiggedUpgrades.Grids]</c>.</summary>
 public sealed class TableSection
 {
-	/// <summary>Section kind: menu, pattern, literal, key, param, gdo, html.</summary>
+	/// <summary>Section kind: menu, pattern, literal, key, param, regex, out, result, suppress, gdo, html, htmlraw.</summary>
 	public string Kind;
 
 	/// <summary>Optional argument after the kind (type prefix for literal, Type:Method for key).</summary>
@@ -80,7 +80,7 @@ public sealed class TableFile
 		}
 	}
 
-	public static readonly string[] Kinds = new string[7] { "menu", "pattern", "literal", "key", "param", "gdo", "html" };
+	public static readonly string[] Kinds = new string[12] { "menu", "pattern", "literal", "key", "param", "regex", "out", "result", "suppress", "gdo", "html", "htmlraw" };
 
 	public static TableFile Parse(string fileName, string text)
 	{
@@ -197,7 +197,7 @@ public sealed class TableFile
 			{
 				problems.Add(FileName + ": [" + section.Kind + "] needs @assembly");
 			}
-			if ((section.Kind == "param" || section.Kind == "html") && section.Scope.IndexOf(':') <= 0)
+			if ((section.Kind == "param" || section.Kind == "html" || section.Kind == "htmlraw" || section.Kind == "out" || section.Kind == "result" || section.Kind == "suppress") && section.Scope.IndexOf(':') <= 0)
 			{
 				problems.Add(FileName + ": [" + section.Kind + "] needs a \"Namespace.Type:Method\" scope");
 			}
@@ -227,6 +227,14 @@ public sealed class TableFile
 				string pb = string.Join(",", Placeholders(zh).ToArray());
 				// A [key] entry's left side is the mod's lookup key, not its English text; the self-test compares
 				// those against the mod's own English at runtime.
+				if (section.Kind == "regex")
+				{
+					if (RegexRule.Compile(en, zh, out string regexError) == null)
+					{
+						problems.Add(where + ": " + regexError);
+					}
+					continue;
+				}
 				if (pa != pb && section.Kind != "key")
 				{
 					problems.Add(where + ": placeholders differ (" + pa + " vs " + pb + ")");

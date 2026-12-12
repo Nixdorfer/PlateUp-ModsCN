@@ -25,6 +25,7 @@ internal static class Program
 		TestTemplate();
 		TestHtml();
 		TestParser();
+		TestRegex();
 		int entries = 0;
 		HashSet<string> hans = new HashSet<string>();
 		foreach (string path in Directory.GetFiles(data, "*.txt").OrderBy((string p) => p, StringComparer.Ordinal))
@@ -128,6 +129,24 @@ internal static class Program
 		Check(result.Contains("tr('刷新','Yenile')") && result.Contains("txt('Pazar','市场')") && result.Contains(">刷新<"), "HtmlText replaces wrapped texts");
 		Check(result.Contains("'MarketPlace'"), "HtmlText leaves longer words alone");
 		Check(replaced == 3, "HtmlText counts replacements (" + replaced + ")");
+	}
+
+	private static void TestRegex()
+	{
+		RegexRule day = RegexRule.Compile("(?<![A-Za-z])Day (\\d+)", "第 $1 天", out string e1);
+		Check(day != null && e1 == null, "regex rule compiles: " + e1);
+		Check(day.Hint == "Day ", "regex hint is the plain text (" + day.Hint + ")");
+		Check(day.Apply("Day 5", null) == "第 5 天", "regex 'Day 5'");
+		Check(day.Apply("Day 5  ·  3 名员工", null) == "第 5 天  ·  3 名员工", "regex keeps the rest of the text");
+		Check(day.Apply("3/2 · Day 7", null) == "3/2 · 第 7 天", "regex inside a text");
+		Check(day.Apply("Daylight 5", null) == null && day.Apply("Today 5", null) == null, "regex needs a word boundary");
+		RegexRule role = RegexRule.Compile("^You have already hired today's (.+) candidate\\.$", "你已经雇用了今天的$1候选人。", out string _);
+		Check(role.Apply("You have already hired today's Chef candidate.", (string g) => g == "Chef" ? "厨师" : null) == "你已经雇用了今天的厨师候选人。", "regex translates captured groups");
+		Check(role.Apply("You have already hired today's Pirate candidate.", (string g) => null) == "你已经雇用了今天的Pirate候选人。", "regex keeps unknown groups");
+		Check(RegexRule.Compile("Day (\\d+", "x", out string e2) == null && e2 != null, "broken regex is reported");
+		Check(RegexRule.Compile("Day (\\d+)", "第 $2 天", out string e3) == null && e3 != null, "missing group is reported");
+		TableFile table = TableFile.Parse("t.txt", "@id 1\r\n@name T\r\n[regex]\r\n^Day (\\d{1,3})$\t第 $1 天\r\n[htmlraw A.B:Write]\r\ntr('Day ','Gün ')+x\ttr('第 ','Gün ')+x+tr(' 天','')\r\n");
+		Check(table.Validate().Count == 0, "regex/htmlraw sections validate: " + string.Join("; ", table.Validate()));
 	}
 
 	private static void TestParser()

@@ -1,0 +1,106 @@
+# Kitchen Designer+ (Workshop 3777146749, by Reo; fork of Kitchen Designer by Ondřej Nepožitek) — IMGUI window,
+# main-menu button and the design-code error messages shown in that window.
+# Not translated: log lines, "Not enough spaces to place kitchen equipment" (the mod compares it), the design code.
+@id 3777146749
+@name Kitchen Designer+
+@author Reo (fork of Kitchen Designer by Ondřej Nepožitek)
+@assembly ONe.KitchenDesignerPlus
+
+[literal ONe.KitchenDesigner.MainMenuPatch]
+Kitchen Designer+	Kitchen Designer+ 厨房设计器
+
+[literal ONe.KitchenDesigner.KitchenDesignerSkin]
+Enabled	已启用
+Disabled	已停用
+
+[literal ONe.KitchenDesigner.KitchenDesignerWindow]
+Kitchen Designer+	Kitchen Designer+ 厨房设计器
+Close (ESC)	关闭 (ESC)
+DESIGN CODE	设计码
+Paste a design code from the web designer:	粘贴网页设计器生成的设计码：
+Paste from clipboard	从剪贴板粘贴
+Clear	清空
+Generate kitchen layout	生成厨房布局
+OPTIONS	选项
+Fixed seed	固定种子
+Use random seed	使用随机种子
+Large layout support	大型布局支持
+Large layouts are detected automatically - this override should not be needed.	大型布局会自动识别，一般不需要手动开启此项。
+EXPORT	导出
+Export the last generated kitchen (custom or random) as a design code to edit it in the web designer.	把最近生成的厨房（自定义或随机）导出为设计码，以便在网页设计器中编辑。
+Copy last generated kitchen as design code	复制最近生成的厨房设计码
+Design code copied to clipboard!	设计码已复制到剪贴板！
+Export failed: 	导出失败：
+Export failed: {0}	导出失败：{0}
+No kitchen has been generated yet - generate or preview a kitchen first.	还没有生成过厨房，请先生成或预览一个厨房。
+Copy all setting & profile ids to clipboard	复制所有场景和布局方案 ID 到剪贴板
+Setting and profile ids copied! Use them as custom ids in the web designer.	场景和布局方案 ID 已复制！可在网页设计器中用作自定义 ID。
+Could not list game ids: 	无法列出游戏 ID：
+Could not list game ids: {0}	无法列出游戏 ID：{0}
+Restaurant settings (use as custom setting id):	餐厅场景（用作自定义场景 ID）：
+Layout profiles (use as custom profile id):	布局方案（用作自定义布局方案 ID）：
+Unexpected state ({0})	意外状态（{0}）
+Unexpected state	意外状态
+You must be inside the headquarters and be the host of the game.	你必须在总部内，并且是本局游戏的主机。
+Seeded runs not available (you need to be at least level 6).	无法使用种子开局（需要至少 6 级）。
+No custom design provided.	尚未提供自定义设计。
+Kitchen Design could not be loaded. Please check that you copied it correctly. Also check the log.\n\nError: 	无法加载厨房设计。请检查是否复制完整，并查看日志。\n\n错误：
+Kitchen Design loaded, you can click the button below.	厨房设计已加载，可以点击下方按钮。
+Layout is being generated	正在生成布局
+Layout generated, you can close this window and play.	布局已生成，可以关闭此窗口开始游戏。
+Layout not generated, please see the log for errors. Possible reason: 	布局未生成，请查看日志中的错误。可能原因：
+Could not decorate kitchen. Please make sure the kitchen is large enough for all the required appliances.	无法布置厨房。请确保厨房足够大，能放下所有必需的设备。
+Could not decorate dining room. Please make sure the dining is large enough for all the tables.	无法布置用餐区。请确保用餐区足够大，能放下所有餐桌。
+North Pole maps are harder to design! 1) You need a room (garden) on the left side 2) You need a room (garden) on the right side (must be a different room) 3) The room on the left should be connected to both the kitchen and the dining room 4) Have hatches between the outside rooms and the kitchen and dining room 5) Experiment!	北极地图更难设计！1) 左侧需要一个房间（花园） 2) 右侧需要另一个房间（花园，必须是不同的房间） 3) 左侧房间要同时连通厨房和用餐区 4) 室外房间与厨房、用餐区之间要有传菜窗口 5) 多试试！
+Unknown	未知
+
+# Error messages of the design-code reader; the window shows them after "Error: " (its log lines stay English).
+[literal ONe.KitchenDesigner.KitchenDesigns.KitchenDesignDecoder]
+The design code is empty or too short.	设计码为空或太短。
+Kitchen design version "	无法识别厨房设计版本 "
+" not recognized. Make sure that you copied the whole design code and that you have the newest version of the mod installed.	"。请确认复制了完整的设计码，并已安装最新版本的模组。
+The design code contains invalid characters. Please make sure that you copied the whole text correctly.	设计码包含无效字符。请确认完整、正确地复制了全部文字。
+
+[literal ONe.KitchenDesigner.KitchenDesigns.KitchenDesignEncoder]
+There is no layout to export.	没有可导出的布局。
+Could not read the room type of a room - the game structure might have changed.	无法读取某个房间的类型，游戏结构可能已更改。
+
+[literal ONe.KitchenDesigner.KitchenDesigns.Decoders]
+The design has only {0} data sections but at least 6 were expected. 	该设计只有 {0} 个数据段，至少需要 6 个。
+The design code is probably incomplete - make sure you copied the whole text.	设计码可能不完整，请确认复制了全部文字。
+The design does not contain any tiles.	该设计不包含任何地块。
+The design does not contain a front door. Every design needs exactly one front door so that customers can enter the restaurant.	该设计没有正门。每个设计都必须恰好有一个正门，顾客才能进入餐厅。
+Invalid room definition "	房间定义无效 "
+" - expected the "id,type" format.	"，应为 "id,type" 格式。
+room id in "	房间 ID，位于 "
+room type in "	房间类型，位于 "
+The design contains two rooms with the same id {0}. Room ids must be unique.	该设计中有两个房间的 ID 都是 {0}。房间 ID 必须唯一。
+The design does not contain any rooms.	该设计不包含任何房间。
+Invalid layout size "	布局尺寸无效 "
+" - expected the "width,height" format.	"，应为 "width,height" 格式。
+layout width	布局宽度
+layout height	布局高度
+Invalid layout size {0}x{1} - both dimensions must be positive.	布局尺寸 {0}x{1} 无效：长宽都必须大于 0。
+Layout size {0}x{1} is too large (maximum 200x200). A malformed or malicious design code could otherwise freeze the game.	布局尺寸 {0}x{1} 过大（最大 200x200）。否则格式错误或恶意的设计码可能会让游戏卡死。
+Invalid tile run "	地块序列无效 "
+" - expected the "roomId.count" format.	"，应为 "roomId.count" 格式。
+room id in tile run "	地块序列中的房间 ID，位于 "
+repeat count in tile run "	地块序列中的重复次数，位于 "
+" - the repeat count must be positive.	"：重复次数必须大于 0。
+The design references room id {0} which is not defined in the rooms list.	该设计引用了房间列表中未定义的房间 ID {0}。
+The design contains more tiles than fit into the declared {0}x{1} layout.	该设计的地块数量超出了声明的 {0}x{1} 布局。
+Invalid feature "	结构无效 "
+" - expected the "x1,y1,x2,y2,type" format.	"，应为 "x1,y1,x2,y2,type" 格式。
+feature "	结构 "
+feature type in "	结构类型，位于 "
+Could not parse "	无法将 "
+" as a number (	" 解析为数字（
+).	）。
+layout profile	布局方案
+restaurant setting	餐厅场景
+Invalid layout profile index {0}. V1 designs support indexes 1 (Basic) to 5 (Huge).	布局方案序号 {0} 无效。V1 设计支持序号 1（基础）到 5（巨大）。
+Layout profile with id {0} not found	找不到 ID 为 {0} 的布局方案
+Invalid restaurant setting index {0}. V1 designs support indexes 0 (Random) to 3 (Alpine).	餐厅场景序号 {0} 无效。V1 设计支持序号 0（随机）到 3（高山）。
+Restaurant setting with id {0} not found	找不到 ID 为 {0} 的餐厅场景
+Layout profile with id {0} not found. The design might require a modded layout profile that is not installed.	找不到 ID 为 {0} 的布局方案。该设计可能需要一个未安装的模组布局方案。
+Restaurant setting with id {0} not found. The design might require a modded setting that is not installed.	找不到 ID 为 {0} 的餐厅场景。该设计可能需要一个未安装的模组场景。

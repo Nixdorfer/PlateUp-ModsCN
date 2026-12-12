@@ -336,13 +336,15 @@ Edge created a window, but Windows did not attach it to the PlateUp window.	Edge
 
 [literal FriendOS.FriendOSRemoteRosterPanel]
 My Staff	我的员工
-Day 	天数 
  staff  ·  Balance $	 名员工  ·  余额 $
 Staff management is available to the restaurant host.	员工管理仅限餐厅主机使用。
 No staff hired yet.	还没有雇用员工。
 
-[literal FriendOS.FriendOSRemoteRosterSystem]
-Branch 	分店 
+# Everything the host's FriendOSRemoteRosterSystem builds is sent to a guest, so it stays in the mod's own
+# language there ([suppress]); the guest translates the result text it receives ([result]) in its own language.
+[suppress FriendOS.FriendOSRemoteRosterSystem:OnUpdate]
+
+[result FriendOS.FriendOSRemoteState:FromJson=Result]
 Invalid expansion size.	扩建尺寸无效。
 FriendOS gameplay is disabled while camera-only mode is active.	仅相机模式下 FriendOS 玩法已停用。
 Host access is required.	需要主机权限。
@@ -360,9 +362,7 @@ Unknown action.	未知操作。
 Service unavailable.	服务不可用。
 
 [literal FriendOS.FriendOSView]
-Day 	天数 
 No staff hired yet.	还没有雇用员工。
-Branch 	分店 
 Item removed from your basket.	已从购物篮移除该商品。
 Equipment for your restaurant	为你的餐厅挑选设备
 {0} products	{0} 件商品
@@ -754,11 +754,8 @@ Save data is unavailable.	存档数据不可用。
 Staff data is unavailable. Check the log before hiring.	员工数据不可用。雇用前请检查日志。
 The current day could not be read. Please reopen FriendOS.	无法读取当前天数。请重新打开 FriendOS。
 Hiring opens on Day 5.	第 5 天开放招聘。
-All staff slots are full for Day 	员工名额已满，天数 
 That candidate is no longer available. Reopen the Hire app.	该候选人已不可雇用。请重新打开招聘应用。
-You have already hired today's 	你已经雇用了今天的
 The restaurant balance could not be read.	无法读取餐厅余额。
-Not enough funds. Hiring costs 	资金不足。雇用费用为 
 That staff member is no longer on the roster.	该员工已不在名单中。
 Delivery save data is unavailable.	外卖存档数据不可用。
 Delivery data could not be saved.	外卖数据无法保存。
@@ -820,7 +817,6 @@ Loading the equipment catalogue…	正在加载设备目录…
 Reconnecting to the restaurant…	正在重新连接餐厅…
 The restaurant connection was interrupted. Reconnecting…	与餐厅的连接已中断，正在重新连接…
 ORDER RECEIVED	收到订单
-Day 	天数 
 OFFER VALUE	订单金额
 RESPONSE WINDOW	响应时限
 ACCEPTED AT	接单时间
@@ -1155,6 +1151,27 @@ Name	名称
 Delivery branch	送货分店
 Total	合计
  · Active	 · 当前
+
+# Texts glued together from pieces whose word order differs in Chinese ("Day " + n). Tried after the exact
+# texts, at the display hooks above ([param], [out], [result]); first match wins. $1 = captured group, which is
+# itself translated when it is a known text or a role/trait key (e.g. "Chef").
+[regex]
+^All staff slots are full for Day (\d+)\.$	第 $1 天的员工名额已满。
+^You have already hired today's (.+) candidate\.$	你已经雇用了今天的$1候选人。
+^Not enough funds\. Hiring costs (\d+)\.$	资金不足。雇用费用为 $1。
+(?<![A-Za-z])Day (\d+)	第 $1 天
+^Branch (\d+)$	分店 $1
+
+# Messages handed back by the hire action: the [regex] rules above rewrite the ones built with "Day " + n or
+# the role name (the plain ones are already translated as [literal FriendOS.StaffSaveSystem]).
+[out FriendOS.StaffSaveSystem:TryHire=1]
+
+# Web pages: "Day " + n becomes "第 n 天" (the Turkish side is kept for the mod's own Turkish mode).
+[htmlraw FriendOS.FriendOSWebsiteServer:Write]
+tr('Day ','Gün ')+esc(order.day)	tr('第 ','Gün ')+esc(order.day)+tr(' 天','')
+tr('Day ','Gün ')+(state.day||'—')	tr('第 ','Gün ')+(state.day||'—')+tr(' 天','')
+${tr('Day ','Gün ')}${r.Day||'—'}	${tr('第 ','Gün ')}${r.Day||'—'}${tr(' 天','')}
+${tr('Day ','Gün ')}${state.day||'—'}	${tr('第 ','Gün ')}${state.day||'—'}${tr(' 天','')}
 
 # Game data objects added by the mod.
 [gdo]

@@ -174,6 +174,8 @@ public class SelfTest : MonoBehaviour
 		yield return null;
 		yield return null;
 		Step("menus zh", CheckMenus);
+		Step("menu texts in mod code", ScanMenuTexts);
+		Step("display hooks", CheckDisplayHooks);
 		Step("game data zh", CheckGameData);
 		Step("web pages", CheckPages);
 		Step("fonts", CheckFonts);
@@ -327,12 +329,130 @@ public class SelfTest : MonoBehaviour
 		Check("unknown menu text stays as is", Tr.Menu("Some Unknown Text 123") == "Some Unknown Text 123");
 	}
 
+	private static readonly string[] MenuNamespaces = new string[3] { "PreferenceSystem", "KitchenLib", "Kitchen.Modules" };
+
+	/// <summary>
+	/// Finds the texts each installed mod passes to menu builders (PreferenceSystem / KitchenLib / vanilla
+	/// AddLabel, AddInfo, AddButton, AddSubmenu, AddOption ...) by reading the mod's code, and lists those the
+	/// tables do not translate. Menus are built only when opened, so this covers menus nobody opened in the test.
+	/// Ids/keys passed to the same calls are filtered by shape (no space and an underscore/dot, or all lower case).
+	/// </summary>
+	private void ScanMenuTexts()
+	{
+		foreach (ModTable mod in Tr.Mods)
+		{
+			string assemblyName = mod.File.AssemblyName;
+			if (assemblyName.Length == 0 || !mod.File.OfKind("menu").Any())
+			{
+				continue;
+			}
+			Assembly assembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault((Assembly a) => a.GetName().Name == assemblyName);
+			if (assembly == null)
+			{
+				continue;
+			}
+			HashSet<string> found = new HashSet<string>();
+			Type[] types;
+			try
+			{
+				types = assembly.GetTypes();
+			}
+			catch (ReflectionTypeLoadException ex)
+			{
+				types = ex.Types.Where((Type t) => t != null).ToArray();
+			}
+			foreach (Type type in types)
+			{
+				foreach (MethodInfo method in type.GetMethods(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
+				{
+					if (method.IsAbstract || method.ContainsGenericParameters || method.GetMethodBody() == null)
+					{
+						continue;
+					}
+					List<HarmonyLib.CodeInstruction> code;
+					try
+					{
+						code = HarmonyLib.PatchProcessor.GetOriginalInstructions(method);
+					}
+					catch (Exception)
+					{
+						continue;
+					}
+					List<string> pending = new List<string>();
+					foreach (HarmonyLib.CodeInstruction instruction in code)
+					{
+						if (instruction.opcode == System.Reflection.Emit.OpCodes.Ldstr && instruction.operand is string s)
+						{
+							pending.Add(s);
+							continue;
+						}
+						if ((instruction.opcode == System.Reflection.Emit.OpCodes.Call || instruction.opcode == System.Reflection.Emit.OpCodes.Callvirt || instruction.opcode == System.Reflection.Emit.OpCodes.Newobj) && instruction.operand is MethodBase called)
+						{
+							string ns = called.DeclaringType?.Namespace ?? "";
+							bool menuCall = (called.Name.StartsWith("Add", StringComparison.Ordinal) || called.Name == "SetLabel" || called.Name == "SetHeading") && MenuNamespaces.Any((string n) => ns.StartsWith(n, StringComparison.Ordinal));
+							if (menuCall)
+							{
+								foreach (string text in pending)
+								{
+									found.Add(text);
+								}
+							}
+							pending.Clear();
+						}
+					}
+				}
+			}
+			List<string> visible = found.Where(LooksLikeDisplayText).ToList();
+			List<string> missing = visible.Where((string t) => Tr.Menu(t) == t).OrderBy((string t) => t, StringComparer.Ordinal).ToList();
+			Info(mod.File.Name + ": menu texts found in code " + visible.Count + ", untranslated " + missing.Count + (missing.Count > 0 ? (": " + string.Join(" | ", missing.Take(30).Select(Short).ToArray())) : ""));
+		}
+	}
+
+	private static bool LooksLikeDisplayText(string text)
+	{
+		if (string.IsNullOrEmpty(text) || !text.Any(char.IsLetter))
+		{
+			return false;
+		}
+		if (text.IndexOf(' ') < 0 && (text.IndexOf('_') >= 0 || text.IndexOf('.') >= 0 || text.IndexOf(':') >= 0))
+		{
+			return false;
+		}
+		return !text.All((char c) => !char.IsLetter(c) || char.IsLower(c));
+	}
+
+	/// <summary>Texts glued from pieces ([regex]) and texts passed between players ([out]/[result]/[suppress]).</summary>
+	private void CheckDisplayHooks()
+	{
+		ModTable friendOS = Tr.Mods.FirstOrDefault((ModTable m) => m.File.Id == "3833117255");
+		if (friendOS == null)
+		{
+			return;
+		}
+		ModLookup lookup = friendOS.Lookup;
+		Check("regex: 'Day 5' -> '第 5 天'", lookup.Translate("Day 5", traditional: false) == "第 5 天", lookup.Translate("Day 5", traditional: false));
+		string hire = lookup.Translate("You have already hired today's Chef candidate.", traditional: false);
+		Check("regex: hire message with role translated", hire == "你已经雇用了今天的厨师候选人。", hire);
+		string full = lookup.Translate("All staff slots are full for Day 12.", traditional: false);
+		Check("regex: full message word order", full == "第 12 天的员工名额已满。", full);
+		Check("regex: other text untouched", lookup.Translate("Daylight 5", traditional: false) == null);
+		Tr.Suppress++;
+		bool suppressed = !Tr.Chinese;
+		Tr.Suppress--;
+		Check("texts sent to other players stay untranslated while suppressed", suppressed && Tr.Chinese);
+		Info("FriendOS display lookup: " + lookup.ExactCount + " exact texts, " + lookup.RuleCount + " regex rules");
+	}
+
 	private void CheckGameData()
 	{
 		Check("modded game data translated", GdoLocaliser.Translated.Count > 0 || !Tr.Mods.Any((ModTable m) => m.File.OfKind("gdo").Any()), GdoLocaliser.Translated.Count + " objects: " + string.Join(", ", GdoLocaliser.Translated.Values.Take(10).ToArray()));
 		if (GdoLocaliser.Untranslated.Count > 0)
 		{
 			Info("modded game data texts without Chinese (" + GdoLocaliser.Untranslated.Count + "): " + string.Join(" | ", GdoLocaliser.Untranslated.Take(40).Select(Short).ToArray()));
+		}
+		if (GdoLocaliser.Failed.Count > 0)
+		{
+			Info("game data objects skipped after an error (" + GdoLocaliser.Failed.Count + "): " + string.Join(", ", GdoLocaliser.Failed.Take(20).ToArray()));
 		}
 		foreach (string line in CardSamples())
 		{
@@ -348,6 +468,7 @@ public class SelfTest : MonoBehaviour
 			Info("FriendOS not installed; web page check skipped");
 			return;
 		}
+		System.Text.StringBuilder allPages = new System.Text.StringBuilder();
 		foreach (string name in friendOS.GetManifestResourceNames().Where((string n) => n.EndsWith(".html", StringComparison.OrdinalIgnoreCase)))
 		{
 			string page;
@@ -356,16 +477,19 @@ public class SelfTest : MonoBehaviour
 				using StreamReader reader = new StreamReader(stream);
 				page = reader.ReadToEnd();
 			}
+			allPages.Append(page);
 			string translated = HtmlPatcher.TranslateForTest(page, out int replaced);
-			bool scriptsIntact = CountOf(translated, "<script") == CountOf(page, "<script") && CountOf(translated, "'") == CountOf(page, "'");
+			bool scriptsIntact = CountOf(translated, "<script") == CountOf(page, "<script") && CountOf(translated, "'") == CountOf(page, "'") + HtmlPatcher.ExpectedQuoteDelta(page);
 			Check("web page " + name + " translated", replaced > 0 && scriptsIntact, replaced + " texts");
 		}
+		List<string> missingRaw = HtmlPatcher.MissingRawSnippets(allPages.ToString());
+		Check("web page code snippets ([htmlraw]) still present", missingRaw.Count == 0, string.Join(" | ", missingRaw.Select(Short).ToArray()));
 	}
 
 	private void CheckFonts()
 	{
 		Fonts.EnsureCjkFallback();
-		Check("Chinese font fallback available", Fonts.CjkFallback != null);
+		Check("Chinese font fallback available", Fonts.CjkFallback != null, Fonts.Source);
 		TMP_FontAsset font = TMP_Settings.defaultFontAsset;
 		if (font != null)
 		{

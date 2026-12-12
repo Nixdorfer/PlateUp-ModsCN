@@ -6,8 +6,9 @@
 
 [menu]
 YardSale	YardSale 庭院甩卖
-YardSale Options	YardSale 选项
+YardSale Options	YardSale 庭院甩卖选项
 Host controls these settings. Clients inherit host behavior.	这些设置由主机控制，其他玩家沿用主机的设置。
 
+# Same name as in the menu, so the income row is easy to match with the mod.
 [literal YardSale.Patches.EndOfDayPopupViewPatch]
-YardSale	庭院甩卖
+YardSale	YardSale 庭院甩卖

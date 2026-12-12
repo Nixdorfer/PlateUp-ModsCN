@@ -33,6 +33,7 @@ public class Main : IModInitializer
 			GdoLocaliser.Apply(harmony);
 			KeyPatcher.Apply(harmony);
 			ParamPatcher.Apply(harmony);
+			SinkPatcher.Apply(harmony);
 			HtmlPatcher.Apply(harmony);
 			LiteralPatcher.Apply(harmony);
 			Fonts.EnsureCjkFallback();

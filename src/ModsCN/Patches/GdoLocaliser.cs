@@ -23,6 +23,9 @@ internal static class GdoLocaliser
 
 	public static readonly HashSet<string> Untranslated = new HashSet<string>();
 
+	/// <summary>Game data objects whose translation threw and was skipped (self-test).</summary>
+	public static readonly HashSet<string> Failed = new HashSet<string>();
+
 	public static void Apply(Harmony harmony)
 	{
 		try
@@ -89,10 +92,19 @@ internal static class GdoLocaliser
 				continue;
 			}
 			bool changed = false;
-			foreach (object localisationObject in InfoObjects(gdo))
+			try
 			{
-				changed |= InjectInto(gdo, localisationObject, Locale.ChineseSimplified);
-				changed |= InjectInto(gdo, localisationObject, Locale.ChineseTraditional);
+				foreach (object localisationObject in InfoObjects(gdo))
+				{
+					changed |= InjectInto(gdo, localisationObject, Locale.ChineseSimplified);
+					changed |= InjectInto(gdo, localisationObject, Locale.ChineseTraditional);
+				}
+			}
+			catch (Exception ex)
+			{
+				// One mod's odd Localisation type must not stop the others: skip this object, note it once.
+				Failed.Add(gdo.name ?? pair.Key.ToString());
+				Tr.LogOnce("translating game data " + gdo.name + " (" + gdo.GetType().Name + ") failed, skipped: " + ex.GetType().Name + " " + ex.Message);
 			}
 			if (changed && relocaliseNow)
 			{

@@ -30,6 +30,93 @@ public sealed class ModTable
 	public readonly HashSet<string> LiteralsUsed = new HashSet<string>();
 
 	public readonly List<string> Notes = new List<string>();
+
+	private ModLookup _lookup;
+
+	/// <summary>Exact texts and [regex] rules of this mod, for its display-text hooks ([param], [out], [result]).</summary>
+	public ModLookup Lookup => _lookup ?? (_lookup = new ModLookup(File));
+}
+
+/// <summary>
+/// Display-text lookup of one mod: exact English texts from its [literal], [param], [out] and [result] sections,
+/// then its [regex] rules (first match wins). Groups captured by a rule are translated by exact text or by the
+/// mod's [key] entries (role names...).
+/// </summary>
+public sealed class ModLookup
+{
+	private readonly Dictionary<string, string[]> _exact = new Dictionary<string, string[]>();
+
+	private readonly Dictionary<string, string[]> _groups = new Dictionary<string, string[]>();
+
+	private readonly List<RegexRule[]> _rules = new List<RegexRule[]>();
+
+	public int ExactCount => _exact.Count;
+
+	public int RuleCount => _rules.Count;
+
+	public ModLookup(TableFile file)
+	{
+		foreach (TableSection section in file.Sections)
+		{
+			foreach (KeyValuePair<string, string> entry in section.Entries)
+			{
+				switch (section.Kind)
+				{
+				case "literal":
+				case "param":
+				case "out":
+				case "result":
+					_exact[entry.Key] = new string[2] { entry.Value, Tr.ToHant(entry.Value) };
+					break;
+				case "key":
+					_groups[entry.Key] = new string[2] { entry.Value, Tr.ToHant(entry.Value) };
+					break;
+				case "regex":
+				{
+					RegexRule hans = RegexRule.Compile(entry.Key, entry.Value, out string _);
+					RegexRule hant = RegexRule.Compile(entry.Key, Tr.ToHant(entry.Value), out string _);
+					if (hans != null && hant != null)
+					{
+						_rules.Add(new RegexRule[2] { hans, hant });
+					}
+					break;
+				}
+				}
+			}
+		}
+	}
+
+	/// <summary>The Chinese text for <paramref name="text"/>, or null when nothing matches.</summary>
+	public string Translate(string text, bool traditional)
+	{
+		if (string.IsNullOrEmpty(text))
+		{
+			return null;
+		}
+		int index = traditional ? 1 : 0;
+		if (_exact.TryGetValue(text, out string[] exact))
+		{
+			return exact[index];
+		}
+		for (int i = 0; i < _rules.Count; i++)
+		{
+			string result = _rules[i][index].Apply(text, (string group) => Group(group, index));
+			if (result != null)
+			{
+				return result;
+			}
+		}
+		return null;
+	}
+
+	private string Group(string value, int index)
+	{
+		if (_exact.TryGetValue(value, out string[] exact))
+		{
+			return exact[index];
+		}
+		return _groups.TryGetValue(value, out string[] key) ? key[index] : null;
+	}
 }
 
 /// <summary>
@@ -65,10 +152,20 @@ public static class Tr
 	/// <summary>Self-test bookkeeping: every distinct menu text seen while Chinese, and whether it was translated.</summary>
 	public static Dictionary<string, bool> SeenMenuTexts;
 
+	/// <summary>
+	/// Above zero while a mod builds texts that are sent to other players (e.g. FriendOS's host answering a
+	/// guest): those stay English on the sending side and are translated by the receiver, in its own language.
+	/// </summary>
+	public static int Suppress;
+
 	public static bool Chinese
 	{
 		get
 		{
+			if (Suppress > 0)
+			{
+				return false;
+			}
 			Locale locale = Localisation.CurrentLocale;
 			return locale == Locale.ChineseSimplified || locale == Locale.ChineseTraditional;
 		}
