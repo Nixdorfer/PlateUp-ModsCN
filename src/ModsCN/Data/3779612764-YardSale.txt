@@ -1,0 +1,13 @@
+# YardSale (SNG Supergirl) — PreferenceSystem menu and the end-of-day income row.
+@id 3779612764
+@name YardSale
+@author SNG Supergirl
+@assembly YardSale
+
+[menu]
+YardSale	YardSale 庭院甩卖
+YardSale Options	YardSale 选项
+Host controls these settings. Clients inherit host behavior.	这些设置由主机控制，其他玩家沿用主机的设置。
+
+[literal YardSale.Patches.EndOfDayPopupViewPatch]
+YardSale	庭院甩卖

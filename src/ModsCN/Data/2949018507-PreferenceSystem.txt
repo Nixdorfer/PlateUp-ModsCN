@@ -1,0 +1,33 @@
+# PreferenceSystem (IcedMilo) — the "PreferenceSystem" menu itself plus the shared texts every mod menu built with it uses.
+@id 2949018507
+@name PreferenceSystem
+@author IcedMilo
+@assembly PreferenceSystem-Workshop
+
+[menu]
+PreferenceSystem Settings	PreferenceSystem 设置
+Preference System	偏好设置系统
+Modded Root Buttons	模组主菜单按钮
+Consolidating moves all modded buttons into PreferenceSystem menu.	「合并」会把所有模组按钮移到 PreferenceSystem 菜单中。
+Ignore	不合并
+Consolidate	合并
+Some buttons moved to Options => PreferenceSystem	部分按钮已移到 选项 => PreferenceSystem
+Confirm?	确认？
+Accept	确定
+Cancel	取消
+Create	新建
+Delete Profile	删除配置档
+Are you sure you want to reset all preferences?	确定要将所有设置恢复默认吗？
+Enabled	开启
+Disabled	关闭
+On	开
+Off	关
+Mods	模组
+Mod Preferences	模组设置
+
+[pattern]
+Page {0}	第 {0} 页
+Page: {0}	第 {0} 页
+No {0} preferences.	没有 {0} 设置。
+Delete preference profile, {0}?	删除配置档「{0}」？
+{0} Loaded	已加载 {0}

@@ -1,0 +1,11 @@
+# Rigged Upgrades! (Lil Wee Wee) — the preferred-upgrade picker tooltip.
+@id 3788205656
+@name Rigged Upgrades!
+@author Lil Wee Wee
+@assembly RiggedUpgradesCommunityFix-Workshop
+
+[literal KitchenRiggedUpgrades.Grids]
+Random upgrade\nClear preferred upgrade	随机升级\n清除指定的升级
+Unknown appliance (	未知家具 (
+Upgrade to:\n	升级为：\n
+Back	返回

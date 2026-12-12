@@ -1,0 +1,49 @@
+# KitchenLib (StarFluxGames) — its menus, warnings and achievement texts. Developer-only debug windows (F-key IMGUI tools) are not translated.
+@id 2898069883
+@name KitchenLib
+@author StarFluxGames
+@assembly KitchenLib-Workshop
+
+[menu]
+Mod Achievements	模组成就
+User Options	用户选项
+Developer Options	开发者选项
+Spawn Local Dishes (Requires Restart)	生成本地菜品（需重启）
+Merge with Preference System (Requires Restart)	并入 Preference System（需重启）
+Cosmetic Selector X	外观选择器列数
+Cosmetic Selector Y	外观选择器行数
+Achievement Notification Theme (Requires Restart)	成就通知样式（需重启）
+Order Ticket	订单小票
+KitchenLib Mods	KitchenLib 模组
+Non-KitchenLib Mods	非 KitchenLib 模组
+!! KitchenLib Beta Warning !!	!! KitchenLib 测试版警告 !!
+!! KITCHENLIB BETA !!	!! KITCHENLIB 测试版 !!
+You are running a beta version of KitchenLib.	你正在使用 KitchenLib 的测试版。
+This version may contain bugs and issues that are not present in the main branch.	此版本可能存在正式版中没有的错误和问题。
+Please report any issues you encounter to the mod author.	遇到问题请反馈给模组作者。
+<color=red>Continue With Beta	<color=red>继续使用测试版
+Return To Main Branch	返回正式版
+Exit Game	退出游戏
+<color=red>Proceed Anyway	<color=red>仍然继续
+<color=red>!! WARNING !!	<color=red>!! 警告 !!
+It looks like PlateUp! got an update, game updates can sometimes cause issues with mods. If you encounter any issues, please report them to the mod author.	PlateUp! 似乎更新了，游戏更新有时会导致模组出现问题。如果遇到问题，请反馈给模组作者。
+Okay Thanks!	好的，谢谢！
+DEBUG Reset Achievements	调试：重置成就
+Save Data Disclosure	存档数据说明
+KitchenLib will save your preferences and achievements locally and backed up via Steam Cloud across all devices.	KitchenLib 会把你的设置和成就保存在本地，并通过 Steam 云在所有设备间备份。
+In order to achieve this, KitchenLib will store your preferences and achievements in the following location :	为此，KitchenLib 会把你的设置和成就保存在以下位置：
+This is in the same location PlateUp! data is already stored.	这与 PlateUp! 自身数据的保存位置相同。
+Absolutely no data is shared with any third party other than the Steam Cloud service.	除 Steam 云服务外，不会与任何第三方共享数据。
+Ok - Lets Cook!	好的，开始做饭！
+No Thanks	不用了
+Data Information	数据说明
+
+[pattern]
+{0} GDOs failed to load	{0} 个游戏数据对象加载失败
+{0} Mods failed to load	{0} 个模组加载失败
+Fail State: {0}	失败状态：{0}
+Exception: {0}	异常：{0}
+
+[literal KitchenLib.UI.PlateUp.ModAchievementsMenu]
+Details for this achievement will be revealed once unlocked.	解锁后将显示此成就的详情。
+Details for this achievement will be revealed once completed.	完成后将显示此成就的详情。

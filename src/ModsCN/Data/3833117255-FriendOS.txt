@@ -1,0 +1,1164 @@
+# FriendOS (Workshop 3833117255, by Wuqqers / "omere") — a whole in-game "computer": staff, shop, delivery, reviews, branches.
+# The mod speaks English or Turkish. When the game is Chinese the English side is shown in Chinese; Turkish is left alone.
+# Generated from the decompiled mod and hand-translated; see README.
+@id 3833117255
+@name FriendOS
+@author Wuqqers (omere)
+@assembly FriendOS
+
+# Texts the mod looks up by key (FriendOSLocalization.Text / Role / Trait).
+[key FriendOS.FriendOSLocalization:Text]
+Personnel	人事与招聘
+TerminalPrompt	F  ·  打开
+Shop	食材商店
+ShopDescription	餐厅食材库 · 每包 5 份食材
+ShopBalance	余额
+ShopInStock	有货
+ShopLowStock	库存不足
+ShopOutOfStock	缺货
+ShopBuyPack	购买 +5 · ${0}
+ShopExpressBuy	立即送达 +5 · ${0}（+${1}）
+ShopNoIngredients	当前菜单没有可购买的食材。
+ShopNeedFunds	资金不足。每包价格为 ${0}。
+ShopPurchaseSuccess	已补充 {1} 份{0} · -${2}
+ShopOrderCreated	已向供应商下单：{0} +{1} · -${2} · 第 {3} 天送达
+ShopInstantSuccess	已立即送达：{0} {1} · -${2}（加急费 +${3}）
+ShopInTransit	运输中 +{0} · 第 {1} 天
+ShopItemUnavailable	该食材不在当前菜单中，或没有对应的供应箱。
+ShopBalanceUnavailable	无法读取餐厅余额。
+Equipment	设备商店
+EquipmentDescription	餐厅设备 · 在这里购买，然后摆放其蓝图
+BrassBowlDescription	购买餐厅设备蓝图 · 一次付款，即可在餐厅中获得可摆放的蓝图
+EquipmentEmpty	目前没有可购买的设备。
+EquipmentBuy	购买 · ${0}
+BrassBowlBuy	购买蓝图 · ${0}
+EquipmentSuccess	已购买{0}。免费蓝图已送到餐厅。
+BranchDeliveryRecoveryPending	订单已保存，分店余额正在恢复。请勿重复下单。
+BranchCreationRecoveryPending	分店已开业，余额正在恢复。该操作未被重复执行。
+EquipmentBranchQueuedCount	已购买 {0} 件。蓝图会在你前往该分店时送达。
+EquipmentNeedFunds	资金不足。价格：${0}。
+EquipmentNoDelivery	没有空闲的送货位置。未扣款。
+EquipmentUnavailable	该家具已无法购买。
+EquipmentUpgrade	升级 · 需要：{0}
+EquipmentRequires	请先在餐厅中摆放{0}。
+Reviews	顾客评价
+ReviewsDescription	最近的评价 · 评分会影响客流和订单收入
+ReviewsAverage	平均评分
+ReviewsTraffic	次日客流影响
+ReviewsIncome	订单收入影响
+RestaurantConcept	餐厅定位
+RestaurantConceptHint	餐厅定位会改变客人的类型和期望。
+ConceptFamily	家庭餐厅
+ConceptQuick	快餐
+ConceptLuxury	高档餐厅
+Reputation	口碑
+CustomerMixFamily	更受家庭和大桌客人青睐。
+CustomerMixQuick	更受快速点单的小桌客人青睐。
+CustomerMixLuxury	更受追求高端体验、耐心的客人青睐。
+ReviewsEmpty	第一条顾客评价将在今天结束时出现在这里。
+ReviewsDay	第 {0} 天 · {1}/5
+ReviewsPlainTable	桌子太朴素了，我以为这是家更高档的餐厅。
+ReviewsPlainTableSimple	饭菜不错，不过桌子有点朴素。
+ReviewsPositive	美食相伴，度过了愉快的夜晚！
+ReviewsNoCustomers	今天没有客人留下评价。
+Business	经营中心
+BusinessDescription	每日事件、合约与餐厅报告
+Delivery	外卖
+DeliveryUnavailable	无法读取外卖存档数据。
+DeliveryEnabled	外卖服务已开启。
+DeliveryDisabled	外卖服务已关闭；现有订单会继续完成。
+DeliveryOrderAccepted	已接单，并送往厨房。
+DeliveryOrderRejected	已拒单。
+DeliveryOrderNoLongerAvailable	该订单已无法处理。
+DeliveryAtCapacity	已达到同时进行订单的上限。
+DeliveryStatusOffered	等待决定
+DeliveryCourierApproaching	骑手正在进店
+DeliveryCourierDeparting	骑手正带着餐品离开
+DeliveryStatusPreparing	厨房制作中
+DeliveryStatusReady	等待骑手
+DeliveryStatusWaitingForHandoff	在门外等待交接
+DeliveryStatusCourierEnRoute	骑手正在赶来
+DeliveryStatusPickedUp	已取餐
+DeliveryCourierWaitingOutside	骑手在门外等候 · 把餐品拿到门口并交互。
+DeliveryStatusDelivered	已送达
+DeliveryStatusFailed	失败
+DeliveryStatusRejected	已拒单
+DeliveryFailureDeclinedByRestaurant	餐厅拒绝了该订单。
+DeliveryFailureOfferExpired	超过响应时间，订单已关闭。
+DeliveryFailureClosedBeforeDelivery	打烊前未能送达。
+DeliveryFailureInterrupted	加载过程中外卖被中断。
+DeliveryFailureCourierTimeout	骑手等候时超过了交接时限。
+DeliveryFailurePickupFailed	骑手无法取走做好的餐品。
+DeliveryFailureMealLost	做好的餐品在送达前丢失了。
+DeliveryFailureOrderExpired	外卖订单在完成前已过期。
+BusinessEvent	今日事件
+BusinessEventNone	今天没有特别事件。
+BusinessEventFestival	本地节日 · 花 $20 赞助可多吸引 20% 的客人。
+BusinessEventSupplierStrike	供应商罢工 · 订单可能延迟，价格上涨。
+BusinessEventChoiceSponsor	赞助节日 · $20
+BusinessEventChoiceDecline	拒绝
+BusinessEventChoiceExpress	加急 · $15
+BusinessEventChoiceWait	等待
+BusinessEventUnavailable	没有待处理的事件。
+BusinessEventNeedFunds	该选项需要 ${0}。
+BusinessEventResolved	今日事件选择：{0}。
+BusinessEventChoiceSponsorDone	赞助节日
+BusinessEventChoiceDeclineDone	已拒绝
+BusinessEventChoiceExpressDone	加急送货
+BusinessEventChoiceWaitDone	等待
+BusinessGoal	每日合约
+BusinessGoalOrders	至少接待 {0} 组客人。
+BusinessGoalSales	今天销售额达到 ${0}。
+BusinessGoalSupplyBudget	采购支出控制在 ${0} 以内。
+BusinessGoalProgress	进度 {0}/{1}
+BusinessGoalCompleted	已完成 · 奖励 ${0}
+BusinessGoalClaim	领取奖励 · ${0}
+BusinessGoalUnavailable	没有可领取的合约奖励。
+BusinessGoalClaimed	已领取今日合约奖励 ${0}。
+BusinessWeeklyGoal	每周合约
+BusinessWeeklyOrders	7 天内接待 {0} 组客人
+BusinessWeeklyProgress	{0}/{1}
+BusinessWeeklyClaim	领取 ${0}
+BusinessReports	最近几天
+BusinessReportLine	第 {0} 天 · 销售额 ${1} · 净收入 ${2} · 成本 ${3} · 堂食 {4} 单 · 外卖 {8}/${9}（失败 {10}）· 食材用量/到货 {5}/{6} · 口碑 {7}/100
+BusinessReportEmpty	第一份每日报告会在打烊后出现。
+EquipmentCategoryCooking	厨房
+EquipmentCategoryCleaning	清洁
+EquipmentCategoryService	服务
+EquipmentCategoryDecor	装饰
+EquipmentCategoryOther	其他
+PurchaseOnlyProgression	仅购买获得设备
+PurchaseOnlyProgressionHint	开启后，夜间不再随机发放设备蓝图。请在设备商店购买设备。
+PurchaseOnlyProgressionOn	开 · 仅购买
+PurchaseOnlyProgressionOff	关 · 正常蓝图
+Settings	设置
+Help	帮助
+StaffDataUnavailable	员工数据尚未就绪。请检查游戏日志，然后重新打开 FriendOS。
+HiringOpens	第 5 天开放招聘。
+Hire	招聘
+MyStaff	我的员工
+NoStaff	还没有雇用员工。去“招聘”看看今天的候选人吧。
+Speed	速度
+Skill	技能
+Level	等级
+SpeedBonus	速度加成
+TrainSpeed	训练速度 +5%
+NoSpeedPoints	没有可用的速度点
+TrainingStaffLeaving	即将离职的员工无法训练。
+SpeedPointSpent	{0} 获得了 +5% 速度提升。
+SpeedPointsBadge	速度 +{0}
+ShiftEnabled	当班
+ShiftOff	休息 · 下一天
+ShiftToggleOn	安排上班
+ShiftToggleOff	明天休息
+Day	天数
+Team	团队
+Slots	个名额
+Balance	余额
+Payroll	工资
+PerDay	/天
+Role	职位
+ChooseRole	选择职位
+CancelExit	取消
+LeaveTomorrow	安排离职
+LeavingAfterShift	本班结束后离职
+Next	下一个
+Hired	已雇用
+Full	已满
+NeedFunds	资金不足
+LanguageDescription	FriendOS 的语言随本餐厅保存。现有员工的名字不会改变。
+HelpDescription	在员工终端招聘。餐厅营业时雇用的新员工会立即上岗；夜间或在总部雇用的员工会在下一个营业日上岗。职位立即变更，员工会先把手里的物品放到空柜台上。工资在夜间支付。
+HireSuccessImmediate	已加入员工名单：{0}（{1}），已加入今天的班次。保存餐厅以保留此次雇用。
+HireSuccessNext	已加入员工名单：{0}（{1}），将从下一个营业日开始上班。保存餐厅以保留此次雇用。
+DismissScheduled	{0} 将在今天的班次结束后离职。
+DismissCancelled	已取消 {0} 的离职。
+RoleChanged	{0} 现在是{1}。开始新工作前会先放下手中的物品。
+RoleScheduled	{0} 现在是{1}。
+RoleCancelled	已取消 {0} 的职位变更。
+MissingStaff	该员工已不在名单中。
+InvalidRole	该职位不可用。
+CancelDismissFirst	请先取消已安排的离职，再更改职位。
+
+[key FriendOS.FriendOSLocalization:Role]
+Waiter	服务员
+Chef	厨师
+Dishwasher	洗碗工
+
+[key FriendOS.FriendOSLocalization:Trait]
+Quick	麻利
+Meticulous	细心
+Lazy	懒散
+Novice	新手
+
+# Display-only parameters of the mod's UI helpers. Short words that the mod also uses as ids live here only.
+[param FriendOS.FriendOSView:Text=2 FriendOS.FriendOSView:Loc=1 FriendOS.FriendOSView:SetCameraError=0 FriendOS.FriendOSView:PauseCamera=0 FriendOS.FriendOSView:ShowWindow/2=0,1 FriendOS.FriendOSView:ShowAppHub=0,1 FriendOS.FriendOSRemoteRosterPanel:Label=2]
+Could not save the order to the selected branch; no charge was kept.	无法把订单保存到所选分店；已退回扣款。
+Close	关闭
+Locked	未解锁
+Reviews	评价
+each	每件
+Checkout	结算
+Team	团队
+Refresh	刷新
+Previous	上一页
+Next	下一页
+Block	屏蔽
+Unblock	取消屏蔽
+Join	加入
+SUPPLIERS	供应商
+cases	箱
+All	全部
+Critical	差评
+Helpful	有用
+CAMERA	相机
+Equipment	设备
+Guest	客人
+Branches	分店
+ACTIVE	当前
+Restaurant	餐厅
+Staff	员工
+Business	经营
+Delivery	外卖
+Shopping	购物
+Dining	用餐区
+Kitchen	厨房
+Select	选择
+Purchase	购买
+Open	打开
+Supply	补货
+Service	服务
+Clean	清洁
+Family	家庭
+Waited	等候过
+Arrived	已到达
+Scheduled	已预订
+Dismiss	解雇
+Hire	雇用
+Order	订购
+Cart	购物车
+Quick	快餐
+Luxury	高档
+Claim	领取
+Toggle	切换
+Franchise	加盟店
+layout	布局
+Language	语言
+Display	显示
+Monitor	显示器
+Change	更改
+Off	关
+On	开
+Late	迟到
+Choose an existing delivery address.	请选择已有的送货地址。
+Branch delivery is available during preparation for the host.	主机可在准备阶段向分店送货。
+The selected branch has no saved restaurant to receive this order.	所选分店没有已保存的餐厅来接收该订单。
+Could not save the active restaurant before delivery.	送货前无法保存当前餐厅。
+Delivery failed and recovery needs attention; see the game log.	送货失败，需要处理恢复问题；请查看游戏日志。
+Cash mode could not be changed.	无法更改资金模式。
+Cash sharing is unavailable during co-op.	联机时无法共享资金。
+Change company cash during preparation.	请在准备阶段更改公司资金。
+Open a second branch first.	请先开设第二家分店。
+Company cash is now shared across branches.	公司资金现已在各分店间共享。
+Company cash is split evenly; the active branch receives any remainder.	公司资金已平均分配；余数归当前分店。
+Staff transfer failed.	员工调动失败。
+Staff transfers are unavailable during co-op.	联机时无法调动员工。
+Transfer staff during preparation.	请在准备阶段调动员工。
+Choose another existing branch.	请选择另一家已有分店。
+This employee is not assigned to the active branch.	该员工不属于当前分店。
+Destination branch staff record is unavailable.	目标分店的员工记录不可用。
+Staff transfer could not be saved; employee remains in this branch.	员工调动无法保存；该员工仍留在本分店。
+Branch could not be created.	无法创建分店。
+Only the host can open or switch branches.	只有主机可以开设或切换分店。
+Wait for the current branch transition to finish.	请等待当前的分店切换完成。
+Create branches during preparation.	请在准备阶段创建分店。
+Franchise opens after day 15, on overtime day 1 (day 16).	加盟店在第 15 天后开放，即加时第 1 天（第 16 天）。
+This company has reached its 	公司已达到其
+Unknown branch type.	未知的分店类型。
+Choose an available main recipe.	请选择可用的主菜菜谱。
+Choose a supported restaurant layout.	请选择受支持的餐厅布局。
+Seed must use 1–8 PlateUp seed characters.	种子必须为 1–8 个 PlateUp 种子字符。
+Not enough restaurant funds.	餐厅资金不足。
+Branch opened. Select it in the branch list to enter.	分店已开业。在分店列表中选择即可进入。
+Branch creation failed and rollback needs attention; see the game log. Recovery files were preserved where possible.	分店创建失败，需要处理回滚问题；请查看游戏日志。已尽量保留恢复文件。
+Branch creation failed; the charge was refunded.	分店创建失败；已退款。
+Branch is unavailable.	分店不可用。
+Branch switching is unavailable during co-op because branch worlds are not synchronized to connected players.	由于分店世界不会同步给已连接的玩家，联机时无法切换分店。
+Switch branches during preparation.	请在准备阶段切换分店。
+Branch switch failed; the current restaurant is still active.	分店切换失败；当前餐厅仍在运营。
+A wonderful visit	一次美妙的用餐
+A lovely visit	愉快的用餐
+Room for improvement	还有改进空间
+Disappointing visit	令人失望的用餐
+I won't be back	我不会再来了
+We left without getting a table.	我们没等到座位就走了。
+We had to leave before our order arrived.	餐还没上我们就不得不离开了。
+The table felt too plain for the restaurant.	桌子和这家餐厅相比太朴素了。
+The nearby table or floor was not clean.	附近的桌子或地面不干净。
+The restaurant decor did not meet my expectations.	餐厅装饰没达到我的期望。
+The experience did not quite meet our expectations.	这次体验没有完全达到我们的期望。
+Our food arrived promptly and we had a lovely time.	上菜很快，我们度过了愉快的时光。
+
+[literal FriendOS.CameraOnlyModeSystem]
+Only the host can change shared restaurant gameplay.	只有主机可以更改共享的餐厅玩法。
+Change this mode during restaurant preparation.	请在餐厅准备阶段更改此模式。
+Wait until staff have left before changing modes.	请等员工离开后再更改模式。
+Could not restore FriendOS gameplay: 	无法恢复 FriendOS 玩法：
+Could not enable camera-only mode: 	无法开启仅相机模式：
+
+[literal FriendOS.CoopTaskBoard]
+Player unavailable.	玩家不可用。
+Unknown task.	未知任务。
+Task updated.	任务已更新。
+
+[literal FriendOS.ExpansionPreviewSystem]
+Invalid expansion size.	扩建尺寸无效。
+Expansion history is missing.	缺少扩建记录。
+Expansion count does not match history.	扩建次数与记录不符。
+Expansion history is invalid.	扩建记录无效。
+Expansion history does not match the restaurant.	扩建记录与餐厅不符。
+Expansion area changed; no charge made.	扩建区域已变化；未扣款。
+Restaurant layout unavailable.	餐厅布局不可用。
+Invalid expansion size; no charge made.	扩建尺寸无效；未扣款。
+ No charge made.	 未扣款。
+Expansion unavailable, price changed, or insufficient funds.	无法扩建：价格已变化或资金不足。
+Restaurant view unavailable; no charge made.	餐厅视图不可用；未扣款。
+Expansion purchased.	扩建已购买。
+Expansion purchased, but some outdoor objects could not be removed: 	扩建已购买，但部分室外物体无法移除：
+Expansion recovery failed; charge and history were retained. Inspect the host log before continuing.	扩建恢复失败；扣款和记录已保留。请先检查主机日志再继续。
+Expansion failed; inspect host log.	扩建失败；请检查主机日志。
+
+[literal FriendOS.FriendOSNativeBrowser]
+Microsoft Edge (Chromium) was not found on this PC.	此电脑上未找到 Microsoft Edge（Chromium）。
+Could not start Microsoft Edge: 	无法启动 Microsoft Edge：
+Edge opened, but FriendOS could not attach its browser window.	Edge 已打开，但 FriendOS 无法附加其浏览器窗口。
+Could not locate the PlateUp window.	找不到 PlateUp 窗口。
+Edge created a window, but Windows did not attach it to the PlateUp window.	Edge 创建了窗口，但 Windows 未将其附加到 PlateUp 窗口。
+
+[literal FriendOS.FriendOSRemoteRosterPanel]
+My Staff	我的员工
+Day 	天数 
+ staff  ·  Balance $	 名员工  ·  余额 $
+Staff management is available to the restaurant host.	员工管理仅限餐厅主机使用。
+No staff hired yet.	还没有雇用员工。
+
+[literal FriendOS.FriendOSRemoteRosterSystem]
+Branch 	分店 
+Invalid expansion size.	扩建尺寸无效。
+FriendOS gameplay is disabled while camera-only mode is active.	仅相机模式下 FriendOS 玩法已停用。
+Host access is required.	需要主机权限。
+Action failed; see host log.	操作失败；请查看主机日志。
+Staff unavailable.	员工不可用。
+Shift updated.	班次已更新。
+Concept unavailable.	餐厅定位不可用。
+Restaurant concept updated.	餐厅定位已更新。
+Invalid workflow.	工作流程无效。
+Language updated.	语言已更新。
+Progression updated.	进度设置已更新。
+Expansion unavailable.	无法扩建。
+Invalid branch options.	分店选项无效。
+Unknown action.	未知操作。
+Service unavailable.	服务不可用。
+
+[literal FriendOS.FriendOSView]
+Day 	天数 
+No staff hired yet.	还没有雇用员工。
+Branch 	分店 
+Item removed from your basket.	已从购物篮移除该商品。
+Equipment for your restaurant	为你的餐厅挑选设备
+{0} products	{0} 件商品
+No products match your search.	没有符合搜索条件的商品。
+Requires: 	需要：
+Add to cart	加入购物车
+← Back to results	← 返回搜索结果
+Product details	商品详情
+ reviews	 条评价
+● Available · Blueprint delivery	● 有货 · 以蓝图形式送达
+Buyer review  ·  Useful and practical for the restaurant kitchen.	买家评价  ·  在餐厅厨房里实用又方便。
+ customer ratings	 条顾客评分
+Shopping cart	购物车
+Review your order	确认你的订单
+← Continue shopping	← 继续购物
+Order summary	订单摘要
+{0} items	{0} 件商品
+Blueprint delivery  ·  Free	蓝图送达  ·  免费
+Total  	合计  
+Place order	下单
+Store unavailable.	商店不可用。
+{0} items delivered.	已送达 {0} 件商品。
+This product cannot be added to the cart right now.	该商品暂时无法加入购物车。
+Added to cart.	已加入购物车。
+Delivery workspace could not open: 	无法打开外卖工作台：
+Invalid delivery service setting.	外卖服务设置无效。
+Delivery service is unavailable.	外卖服务不可用。
+Could not change delivery service.	无法更改外卖服务。
+Invalid order number.	订单号无效。
+The delivery system is unavailable in this restaurant.	本餐厅无法使用外卖系统。
+Read-only: host permission is required to change settings.	只读：需要主机权限才能更改设置。
+FriendOS Help	FriendOS 帮助
+FRIENDOS / HELP CENTER	FRIENDOS / 帮助中心
+How can we help?	需要什么帮助？
+A quick guide to running your restaurant.	经营餐厅的快速指南。
+Hire staff, change roles, and develop their speed.	雇用员工、更改职位并提升他们的速度。
+Market and BrassBowl	市场与 BrassBowl
+Buy unlocked recipe supplies in Market and equipment in BrassBowl.	在市场购买已解锁菜谱的食材，在 BrassBowl 购买设备。
+Business and reviews	经营与评价
+Track daily goals, income, and guest feedback. Manage home-delivery orders in the Delivery app.	跟踪每日目标、收入和客人反馈。在“外卖”应用中管理外卖订单。
+Find players	寻找玩家
+Listing your restaurant opens network access; other players can join directly.	公开你的餐厅会开放网络访问，其他玩家可直接加入。
+Search restaurants	搜索餐厅
+Searching public Steam lobbies…	正在搜索公开的 Steam 大厅…
+Invite SteamID	邀请 SteamID
+Could not change visibility. Check that you are host and Steam is connected.	无法更改可见性。请确认你是主机且已连接 Steam。
+Your restaurant was removed from the list.	你的餐厅已从列表中移除。
+Your restaurant is listed publicly.	你的餐厅已公开列出。
+Wait a few seconds before searching again.	请稍等几秒再搜索。
+Searching restaurants…	正在搜索餐厅…
+Lobby search failed. Please try again.	大厅搜索失败，请重试。
+Steam is not connected.	未连接 Steam。
+FriendOS restaurant	FriendOS 餐厅
+Invite player	邀请玩家
+Matching restaurants: 	匹配的餐厅：
+Available players: 	可邀请的玩家：
+No matching restaurants found.	没有找到匹配的餐厅。
+No matching players found.	没有找到匹配的玩家。
+List my restaurant	公开我的餐厅
+Stop listing	停止公开
+List myself as available	将我设为可邀请
+Stop being available	取消可邀请
+Browse players	浏览玩家
+Browse restaurants	浏览餐厅
+Could not update player availability.	无法更新玩家状态。
+Player availability updated.	玩家状态已更新。
+Invite failed. Check the SteamID64 and host session.	邀请失败。请检查 SteamID64 和主机会话。
+Invite submitted to Steam; delivery is not confirmed.	邀请已提交给 Steam，但无法确认是否送达。
+Joining restaurant…	正在加入餐厅…
+Could not join. The lobby may be closed or full.	无法加入。大厅可能已关闭或已满。
+HirePlayer could not open.	无法打开 HirePlayer。
+Action failed. Check Steam and your session.	操作失败。请检查 Steam 和你的会话。
+Action completed.	操作完成。
+Action failed.	操作失败。
+Market · BrassBowl Supply	市场 · BrassBowl 供货
+Low stock: off	仅看库存不足：关
+Low stock: on	仅看库存不足：开
+Add low stock to order	把库存不足的加入订单
+Supplies for your unlocked menu	已解锁菜单所需的食材
+{0} products  ·  Stock and prices update daily	{0} 件商品  ·  库存和价格每日更新
+Supplier profile →	供应商资料 →
+No supplies match these filters.	没有符合筛选条件的食材。
+No additional low-stock supplies to add.	没有更多库存不足的食材可添加。
+VERIFIED SUPPLIER	认证供应商
+ products	 件商品
+Daily restaurant supply · Quality checked	餐厅每日供货 · 质量已检验
+Minimum order  1 case / 5 units\n3 cases save 5% · 6 cases save 10%\nStandard delivery  Random 3–5 days\nExpress delivery  Immediate for a fee	起订量  1 箱 / 5 份\n3 箱省 5% · 6 箱省 10%\n标准配送  随机 3–5 天\n加急配送  付费立即送达
+Browse products	浏览商品
+Available: 	库存：
+ · Case: 	 · 每箱：
+ / case	 / 箱
+Order: 	订购：
+Wholesale order summary	批发订单摘要
+ cases	 箱
+Standard delivery	标准配送
+Express delivery on	已开启加急配送
+Standard: random 3–5 days · Express: immediate stock for an extra fee	标准：随机 3–5 天 · 加急：额外付费立即到货
+Total: 	合计：
+Place wholesale order	提交批发订单
+← Back to catalog	← 返回目录
+Market unavailable.	市场不可用。
+{0} units ordered.	已订购 {0} 份。
+Restaurant Workspace  ·  FriendOS	餐厅工作台  ·  FriendOS
+Workflow saved.	工作流程已保存。
+Staff member not found.	找不到该员工。
+Could not schedule this role change.	无法安排此次职位变更。
+Could not schedule dismissal.	无法安排离职。
+Could not complete the hire.	无法完成雇用。
+The daily goal is not ready to claim.	每日目标尚不能领取。
+Invalid expansion selection.	扩建选择无效。
+The weekly goal is not ready to claim.	每周目标尚不能领取。
+Could not apply this decision.	无法执行此决定。
+Could not open this branch.	无法打开该分店。
+New branch created.	新分店已创建。
+Could not create the branch.	无法创建分店。
+This view is read-only. Host management permission is required for actions.	此视图为只读。执行操作需要主机管理权限。
+Branch switching, shared cash and staff transfer are disabled in co-op until branch worlds are synchronized.	在分店世界同步之前，联机模式下禁用切换分店、共享资金和调动员工。
+DineLog · Restaurant reviews	DineLog · 餐厅点评
+Guest experiences  ·  PlateUp	客人体验  ·  PlateUp
+{0} reviews	{0} 条评价
+Guest reviews	客人评价
+Reviews from restaurant visits	来自到店客人的评价
+5 stars	5 星
+Sort: 	排序：
+No reviews match this filter.	没有符合筛选条件的评价。
+Ratings at a glance	评分概览
+{0} guest opinions	{0} 条客人意见
+Restaurant reputation	餐厅口碑
+Traffic and income impact  {0}	对客流和收入的影响  {0}
+Restaurant profile	餐厅资料
+Day {0}  ·  {1}	第 {0} 天  ·  {1}
+Verified visit	已验证到店
+  ·  Seat {0}s  ·  Food {1}s  ·  Tip ${2}	  ·  入座 {0} 秒  ·  上菜 {1} 秒  ·  小费 ${2}
+← Back to ratings	← 返回评分
+{0} reviews  ·  {1} helpful votes	{0} 条评价  ·  {1} 次“有用”
+This profile collects reviews from restaurant visits.	此资料汇总了到店客人的评价。
+DAY 	天数 
+ hired	 已雇用
+Personnel & Hiring	人事与招聘
+Host only	仅限主机
+This app's restaurant data and actions are available to the host. You can view the staff roster here.	本应用的餐厅数据和操作仅供主机使用。你可以在这里查看员工名单。
+Camera  ·  FriendOS	相机  ·  FriendOS
+Game camera ready. Take a photo with your character.	游戏相机已就绪。和你的角色合个影吧。
+LIVE SELFIE  ·  PLATEUP	实时自拍  ·  PLATEUP
+Framing your character…	正在取景你的角色…
+A separate selfie camera frames your character from the front. Take a photo here.	独立的自拍相机会从正面拍摄你的角色。在这里拍照。
+Game camera is ready	游戏相机已就绪
+Take selfie	自拍
+Photos are saved as PNG files in FriendOS/Photos.	照片以 PNG 格式保存在 FriendOS/Photos 中。
+Saved: 	已保存：
+Photo captured and saved.	照片已拍摄并保存。
+Could not save photo: 	无法保存照片：
+Your player character was not found. Try again while the character is in the restaurant.	找不到你的角色。请在角色位于餐厅内时重试。
+The game camera is unavailable.	游戏相机不可用。
+Preparing live selfie…	正在准备实时自拍…
+Live selfie · character framed	实时自拍 · 已取景
+Could not render camera: 	无法渲染相机画面：
+TEAM / STAFF MANAGEMENT	团队 / 员工管理
+MARKET / DAILY SUPPLY	市场 / 每日供货
+EQUIPMENT / STORE	设备 / 商店
+BRASSBOWL / EQUIPMENT CATALOG	BRASSBOWL / 设备目录
+← Back to reviews	← 返回评价
+SLICE HEAVEN  /  GUEST FEEDBACK	SLICE HEAVEN  /  客人反馈
+{0} guest reviews	{0} 条客人评价
+RATING BREAKDOWN	评分分布
+LATEST GUEST REVIEWS	最新客人评价
+NEWEST FIRST	最新优先
+Could be better	还可以更好
+A good experience	体验不错
+BUSINESS / DASHBOARD	经营 / 仪表盘
+Expand restaurant	扩建餐厅
+Restaurant branches	餐厅分店
+COMPANY / BRANCH MANAGEMENT	公司 / 分店管理
+Branches live inside this save slot.	分店都保存在当前存档槽中。
+MAP · 	地图 · 
+SEPARATE CASH · ON	独立资金 · 开
+SHARED CASH · ON	共享资金 · 开
+OPEN BRANCH	开设分店
+TRANSFER STAFF	调动员工
+BRANCH MENU · CHOOSE ONE RECIPE	分店菜单 · 选择一个菜谱
+No supported main-course recipes were found for this save.	此存档中没有找到受支持的主菜菜谱。
+NEARBY · $500	附近 · $500
+FRANCHISE · $1,500	加盟 · $1,500
+LOCKED · DAY 16	未解锁 · 第 16 天
+Choose a layout and optionally enter a 1–8 character PlateUp seed. Leave it blank for a generated seed.	选择布局，可选填 1–8 个字符的 PlateUp 种子。留空则自动生成种子。
+ Branch switching, shared cash and staff transfer are disabled in co-op until branch worlds are synchronized.	 在分店世界同步之前，联机模式下禁用切换分店、共享资金和调动员工。
+Seed (optional)	种子（可选）
+Staff transfer	员工调动
+COMPANY / STAFF	公司 / 员工
+Move from active branch to 	从当前分店调往 
+MOVE STAFF	调动员工
+BACK TO BRANCHES	返回分店列表
+Manage your team, customer feedback, and business in one place.	在一处管理你的团队、顾客反馈和经营。
+Task board	任务板
+Hiring, roles, and schedules	招聘、职位与排班
+Ratings and customer experience	评分与顾客体验
+Goals, reports, and restaurant progress	目标、报告与餐厅进度
+Manage delivery orders and couriers	管理外卖订单与骑手
+Player tasks and supply alerts	玩家任务与缺货提醒
+Separate restaurant worlds in one save	一个存档中的多个独立餐厅
+Choose the right store for your restaurant needs.	根据餐厅需要选择合适的商店。
+Ingredients, stock, and supplies	食材、库存与供货
+Equipment, counters, and blueprints	设备、柜台与蓝图
+FRIENDOS / WORKSPACE	FRIENDOS / 工作台
+Co-op permissions	联机权限
+SETTINGS / CO-OP	设置 / 联机
+← Back to settings	← 返回设置
+Player access	玩家权限
+Granted guests can manage staff, buy from Market and BrassBowl, and change reviews and business settings. Actions run on the host. Permissions reset when the session ends.	获得授权的访客可以管理员工、在市场和 BrassBowl 购物，并更改评价和经营设置。操作在主机上执行。会话结束后权限重置。
+No guest players are connected.	没有已连接的访客玩家。
+Full access	完全权限
+Read only	只读
+Revoke access	收回权限
+Grant full access	授予完全权限
+Restaurant layout unavailable	餐厅布局不可用
+Try again inside a restaurant.	请在餐厅内重试。
+Expansion history could not be verified	无法验证扩建记录
+Restaurant layout	餐厅布局
+Teal: expansion · Blue: kitchen · Brown: dining · Green: garden · Grey: other interior	青色：扩建 · 蓝色：厨房 · 棕色：用餐区 · 绿色：花园 · 灰色：其他室内
+No available area	没有可用区域
+Entrances, occupied tiles and map limits are protected.	入口、已占用的地块和地图边界不会被占用。
+The area opens immediately after purchase.	购买后该区域立即开放。
+Insufficient funds.	资金不足。
+Select an area first.	请先选择区域。
+Available only during preparation.	仅在准备阶段可用。
+Direction unknown	方向未知
+Map down	地图下方
+Map up	地图上方
+Map left	地图左侧
+Map right	地图右侧
+Reservation calendar	预订日历
+Today's scheduled guests	今天预订的客人
+Guests and loyalty	客人与忠诚度
+Special customers and regular guests	特殊顾客与常客
+ · Press again to clear	 · 再按一次清除
+Stock: 	库存：
+ · Pending: 	 · 待送达：
+ · Delivery day: 	 · 送达日：
+Supply status	供货状态
+No low stock or pending deliveries.	没有库存不足或待送达的货物。
+No special guests yet	暂无特殊客人
+Profiles appear as customers visit.	顾客到访后会出现资料。
+Busy guest	赶时间的客人
+Food critic	美食评论家
+Preference: 	偏好：
+Visits: 	到访：
+ · Loyalty: 	 · 忠诚度：
+No reservations yet	暂无预订
+Reservations appear when the daily schedule is created.	每日日程生成后会出现预订。
+Restaurant clock	餐厅时钟
+Service starts at 12:00; the end of the day is displayed as 22:00.	营业从 12:00 开始；一天结束显示为 22:00。
+Seated on time	准时入座
+ guests · 	 位客人 · 
+Ingredient reserve	食材预留
+Keep ready: 	备好：
+/day · Speed points 	/天 · 速度点 
+Shift on	上班
+Shift off	休息
+Speed +	速度 +
+/day · Candidate	/天 · 候选人
+Now $	立即 $
+ items · Total $	 件 · 合计 $
+In cart x	购物车中 x
+ · Locked	 · 未解锁
+Restaurant concept	餐厅定位
+Preview available areas	预览可用区域
+Daily goal · 	每日目标 · 
+Weekly goal · 	每周目标 · 
+Daily event · 	每日事件 · 
+Choose a response	选择应对方式
+Sales $	销售额 $
+Payroll $	工资 $
+Cash mode	资金模式
+Separate per branch	各分店独立
+Shared across branches	各分店共享
+New branch map	新分店地图
+Blank seed: generated · Entered seed: use it	留空：自动生成 · 已填写：使用该种子
+ · ACTIVE	 · 当前
+Nearby branch	附近分店
+No recipe selected	未选择菜谱
+Seed 	种子 
+Open branch	开设分店
+Nearby branch · 	附近分店 · 
+Open with this menu recipe · $500	以此菜谱开店 · $500
+Open with this menu recipe · $1,500	以此菜谱开店 · $1,500
+Unlocks after day 15, on overtime day 1	第 15 天后（加时第 1 天）解锁
+DAY 16	第 16 天
+PlateUp seed (optional)	PlateUp 种子（可选）
+Full screen	全屏
+Purchase progression	购买进度
+Staff and Hiring	员工与招聘
+TEAM / STAFF ROSTER	团队 / 员工名单
+Restaurant team	餐厅团队
+ staff members	 名员工
+Roster received from the host. Hiring and role changes are managed by the restaurant host.	名单来自主机。招聘和职位变更由餐厅主机管理。
+View only	仅查看
+Could not change mode. Try during preparation after staff have left.	无法更改模式。请在准备阶段、员工离开后重试。
+Gameplay mode updated.	玩法模式已更新。
+Invalid expansion size.	扩建尺寸无效。
+Invalid workflow.	工作流程无效。
+Expansion unavailable.	无法扩建。
+Could not start BrassBowl web prototype: 	无法启动 BrassBowl 网页原型：
+Search equipment, category or model	搜索设备、类别或型号
+Useful in our kitchen	在我们厨房很好用
+Fits the daily workflow	契合日常工作流程
+Easy to set up	安装简单
+Practical equipment for everyday restaurant use.	适合餐厅日常使用的实用设备。
+Delivery and setup went smoothly.	配送和安装都很顺利。
+The equipment works as described.	设备与描述一致。
+Market could not open: 	无法打开市场：
+Search supplies	搜索食材
+Butcher & Fish	肉类与鱼类
+Dairy Partners	乳制品伙伴
+Pantry Supply	干货供应
+Fresh Produce Co.	新鲜蔬果公司
+All suppliers	所有供应商
+Other suppliers	其他供应商
+Restaurant site could not open: 	无法打开餐厅网站：
+Workflow could not be saved.	工作流程无法保存。
+DINELOG  /  RESTAURANTS	DINELOG  /  餐厅
+Highest rated	评分最高
+Lowest rated	评分最低
+Most helpful	最有用
+Visit review	到店评价
+Restaurant review	餐厅评价
+Your restaurant	你的餐厅
+Good night, Chef	晚安，主厨
+Good morning, Chef	早上好，主厨
+Good afternoon, Chef	下午好，主厨
+Good evening, Chef	晚上好，主厨
+FriendOS  ·  PERSONAL WORKSPACE	FriendOS  ·  个人工作台
+YOUR RESTAURANT	你的餐厅
+Open section home	打开分区首页
+Choose an app from Start or the desktop.	从开始菜单或桌面选择一个应用。
+Web browser	网页浏览器
+Close FriendOS	关闭 FriendOS
+Quick settings	快速设置
+Search apps, settings, and staff	搜索应用、设置和员工
+Display and preferences	显示与偏好设置
+FriendOS guide	FriendOS 指南
+Your restaurant team	你的餐厅团队
+Ingredients and stock	食材与库存
+Chef  ·  Restaurant	主厨  ·  餐厅
+Camera paused while the window is minimized.	窗口最小化时相机已暂停。
+Camera stopped.	相机已停止。
+Restaurant operating system	餐厅操作系统
+Starting FriendOS...	正在启动 FriendOS...
+RESTAURANT OVERVIEW	餐厅概览
+Good evening, Chef.	晚上好，主厨。
+Your staff workspace is ready when you are.	员工工作台已准备就绪，随时可用。
+A FRIENDLY HAND FOR SERVICE	营业时的好帮手
+One place for your people.	员工事务，一处搞定。
+Manage the team behind a smoother service.	管理团队，让营业更顺畅。
+Restaurant progress	餐厅进度
+YOUR TEAM	你的团队
+AVAILABLE FUNDS	可用资金
+Current restaurant balance	当前餐厅余额
+Starting restaurant workspace...	正在启动餐厅工作台...
+Loading staff services...	正在加载员工服务...
+Checking terminal connection...	正在检查终端连接...
+Preparing your dashboard...	正在准备仪表盘...
+Workspace ready.	工作台已就绪。
+Welcome back, Chef. Day 	欢迎回来，主厨。天数 
+Camera paused while another app is open.	打开其他应用时相机已暂停。
+This app is not available yet.	此应用暂不可用。
+Starting the full Chromium browser…	正在启动完整的 Chromium 浏览器…
+Branch service is unavailable.	分店服务不可用。
+Staff data is unavailable. Reopen FriendOS.	员工数据不可用。请重新打开 FriendOS。
+Staff data is not ready. Reopen FriendOS and try again.	员工数据尚未就绪。请重新打开 FriendOS 后重试。
+Camera paused.	相机已暂停。
+Expansion · $	扩建 · $
+Staff and hiring	员工与招聘
+Prep preserves this many units: 	备菜时保留的份数：
+ · pending x	 · 待送达 x
+Net $	净收入 $
+Franchise · 	加盟店 · 
+Settings could not open: 	无法打开设置：
+
+[literal FriendOS.PreparationSettings]
+Preparation settings unavailable.	备菜设置不可用。
+Ingredient reserve updated.	食材预留已更新。
+Menu item unavailable.	菜品不可用。
+Preparation target updated.	备菜目标已更新。
+
+[literal FriendOS.StaffSaveSystem]
+Staff member not found.	找不到该员工。
+Workflow could not be saved.	工作流程无法保存。
+Save data is unavailable.	存档数据不可用。
+Staff data is unavailable. Check the log before hiring.	员工数据不可用。雇用前请检查日志。
+The current day could not be read. Please reopen FriendOS.	无法读取当前天数。请重新打开 FriendOS。
+Hiring opens on Day 5.	第 5 天开放招聘。
+All staff slots are full for Day 	员工名额已满，天数 
+That candidate is no longer available. Reopen the Hire app.	该候选人已不可雇用。请重新打开招聘应用。
+You have already hired today's 	你已经雇用了今天的
+The restaurant balance could not be read.	无法读取餐厅余额。
+Not enough funds. Hiring costs 	资金不足。雇用费用为 
+That staff member is no longer on the roster.	该员工已不在名单中。
+Delivery save data is unavailable.	外卖存档数据不可用。
+Delivery data could not be saved.	外卖数据无法保存。
+
+[literal FriendOS.StaffWorkflowRules]
+Invalid workflow or unsupported version.	工作流程无效或版本不受支持。
+A node has an invalid or duplicate ID or unsupported type.	有节点的 ID 无效或重复，或类型不受支持。
+Choose a valid starting node.	请选择有效的起始节点。
+A connection points to a missing node.	有连线指向不存在的节点。
+
+[literal FriendOS.StockNetworkLabelsView]
+Low stock: 	库存不足：
+Delivery pending: 	待送达：
+ · day 	 · 送达日 
+
+[literal FriendOS.SupplyAlertOverlay]
+\nSee the task board for more	\n更多内容见任务板
+
+# The mod's embedded web pages (tr('English','Türkçe') texts only).
+[html FriendOS.FriendOSWebsiteServer:Write]
+Professional equipment, made simple · Placeable blueprints delivered to your restaurant	专业设备，轻松下单 · 可摆放蓝图直接送到你的餐厅
+Restaurant equipment & blueprints	餐厅设备与蓝图
+Search ovens, sinks, counters…	搜索烤箱、水槽、柜台…
+Restaurant balance	餐厅余额
+Basket	购物篮
+Equipment	设备
+Service & prep	服务与备餐
+Deals for your restaurant	餐厅专属优惠
+✓ Placeable blueprint delivery	✓ 送达可摆放蓝图
+SHOP DEPARTMENTS	商品分类
+Delivered as a blueprint	以蓝图形式送达
+Buy now and place your equipment during preparation.	现在购买，准备阶段摆放设备。
+✓  Ready for your restaurant	✓  为你的餐厅准备就绪
+BRASSBOWL FOR RESTAURANTS	BRASSBOWL 餐厅专供
+Give your kitchen an upgrade.	给你的厨房升个级。
+Find reliable equipment for every part of service.	为营业的每个环节找到可靠的设备。
+Explore equipment  →	浏览设备  →
+Placeable blueprints	可摆放蓝图
+Delivered to your restaurant	送到你的餐厅
+Picked for service	为营业精选
+Equipment for busy kitchens	适合繁忙厨房的设备
+Restaurant checkout	餐厅结账
+Pay from your shared funds	使用共享资金付款
+Popular equipment	热门设备
+Recommended	推荐
+Your basket	你的购物篮
+Items	商品
+Blueprint delivery	蓝图送达
+Included	已包含
+Continue to checkout	去结账
+BrassBowl · Restaurant equipment for the work ahead	BrassBowl · 为接下来的工作准备餐厅设备
+Cooking equipment	烹饪设备
+Cleaning equipment	清洁设备
+Service & prep equipment	服务与备餐设备
+Restaurant decor	餐厅装饰
+Other equipment	其他设备
+No equipment matched your search.	没有符合搜索条件的设备。
+Loading the equipment catalogue…	正在加载设备目录…
+Reconnecting to the restaurant…	正在重新连接餐厅…
+The restaurant connection was interrupted. Reconnecting…	与餐厅的连接已中断，正在重新连接…
+ORDER RECEIVED	收到订单
+Day 	天数 
+OFFER VALUE	订单金额
+RESPONSE WINDOW	响应时限
+ACCEPTED AT	接单时间
+Respond in 	剩余响应时间 
+TIME LEFT	剩余时间
+COURIER	骑手
+EARNED	已赚取
+ACCEPT & SEND TO KITCHEN	接单并送往厨房
+DECLINE	拒单
+FRIENDOS / RESTAURANT OPERATIONS	FRIENDOS / 餐厅运营
+Delivery operations	外卖运营
+Review incoming orders, send accepted meals to the kitchen and track every courier.	查看新订单，把已接订单送往厨房，并跟踪每位骑手。
+PAUSE NEW ORDERS	暂停接新单
+START DELIVERY SERVICE	开启外卖服务
+AWAITING YOUR DECISION	等待你的决定
+Accept or decline new requests	接受或拒绝新订单
+ACCEPTED / ACTIVE	已接单 / 进行中
+Kitchen and courier workload	厨房与骑手工作量
+ORDERS TODAY	今日订单
+Daily request limit	每日订单上限
+DELIVERY SALES	外卖销售额
+Credited after successful delivery	成功送达后入账
+DELIVERED / DECLINED / FAILED	已送达 / 已拒绝 / 失败
+Today’s outcomes	今日结果
+Incoming orders	新订单
+Accepted orders	已接订单
+Recent order history	最近订单记录
+How delivery works	外卖如何运作
+No orders are waiting for a decision. New requests appear while the service is open.	没有待决定的订单。外卖服务开启时会出现新订单。
+Offers expire if they are not answered in time.	未及时响应的订单会过期。
+Accept an incoming order to start kitchen preparation.	接受新订单后厨房开始制作。
+Completed, declined and failed orders will appear here.	已完成、已拒绝和失败的订单会显示在这里。
+The delivery service did not accept the change.	外卖服务未接受此更改。
+Could not reach the delivery service.	无法连接外卖服务。
+Delivery status is reconnecting…	外卖状态正在重新连接…
+Could not send the request.	无法发送请求。
+FriendOS  /  Community  /  HirePlayer	FriendOS  /  社区  /  HirePlayer
+Find your next teammate.	寻找你的下一位队友。
+Meet available FriendOS players, send an invite and build your restaurant crew together.	结识可邀请的 FriendOS 玩家，发送邀请，一起组建餐厅团队。
+Connected to Steam	已连接 Steam
+Steam connection unavailable	Steam 连接不可用
+Community directory	社区目录
+Discover players or explore restaurants open to visitors.	发现玩家，或浏览对访客开放的餐厅。
+Available players	可邀请的玩家
+Open restaurants	开放的餐厅
+Search players by name	按名字搜索玩家
+Search restaurants	搜索餐厅
+Refresh	刷新
+Your availability	你的状态
+Be discoverable in the community	让社区中的玩家找到你
+● AVAILABLE	● 可邀请
+○ NOT LISTED	○ 未公开
+Let restaurant owners find and invite you.	让餐厅老板找到并邀请你。
+Stop being available	取消可邀请
+Make me available	设为可邀请
+Your restaurant	你的餐厅
+Control who can find your session	控制谁能找到你的会话
+● LISTED	● 已公开
+Listing opens network access. Players can join directly while your restaurant is listed.	公开会开放网络访问。餐厅公开期间玩家可直接加入。
+Remove restaurant listing	取消公开餐厅
+List my restaurant	公开我的餐厅
+Invite by SteamID	通过 SteamID 邀请
+Have an ID? Invite them directly.	知道 ID？直接邀请吧。
+Send invite	发送邀请
+FriendOS player	FriendOS 玩家
+Blocked	已屏蔽
+Available to invite	可以邀请
+Restaurant session	餐厅会话
+Invite	邀请
+Unblock	取消屏蔽
+Block	屏蔽
+Join	加入
+Nothing here yet	这里还什么都没有
+No available players matched your search.	没有符合搜索条件的可邀请玩家。
+No open restaurants matched your search.	没有符合搜索条件的开放餐厅。
+Market	市场
+Your neighbourhood kitchen market	你身边的厨房市场
+Find it at the market…	在市场里找找…
+Restaurant till	餐厅收银
+AT THE STALL TODAY	今日摊位
+◉ &nbsp; Show running low	◉ &nbsp; 只看快用完的
+Top up the low ones	补齐快用完的
+From market to kitchen	从市场到厨房
+Daily stock and prices. Standard orders arrive after a random 3–5 days. Express adds stock now for an extra fee.	库存和价格每日更新。标准订单随机 3–5 天送达。加急需额外付费，立即到货。
+🍃 Supplier note	🍃 供应商说明
+The stall stocks ingredients from your unlocked recipes.	摊位供应你已解锁菜谱所需的食材。
+BRASSBOWL · THE NEIGHBOURHOOD MARKET	BRASSBOWL · 社区市场
+Good ingredients make a good service.	好食材，好服务。
+Pick what you need; we’ll bring it to your kitchen.	挑选你需要的，我们送到你的厨房。
+Today’s prices · Easy checkout	今日价格 · 轻松结账
+Pick from the stall	从摊位挑选
+Market order	市场订单
+Basket 	购物篮 
+Saved for checkout	待结账
+Cases	箱数
+Delivery	配送
+Place order	下单
+Paid from restaurant funds	从餐厅资金中支付
+Running low	快用完了
+At the stall	摊位上有
+Case	箱
+5% off 3 · 10% off 6	3 箱 95 折 · 6 箱 9 折
+On its way	运输中
+case	箱
+Add to basket +	加入购物篮 +
+Nothing on this stall matches. Try another aisle.	这个摊位没有符合的商品。换个货架试试。
+cases	箱
+/ case	/ 箱
+Your basket is empty. Pick something from the stall.	购物篮是空的。去摊位挑点东西吧。
+Express · now	加急 · 立即
+Standard · 3–5 days	标准 · 3–5 天
+Express on · stock arrives now	已开启加急 · 立即到货
+Express delivery · arrives now for a fee	加急配送 · 付费立即到货
+Action was rejected by the restaurant service.	餐厅服务拒绝了该操作。
+Could not reach the restaurant service.	无法连接餐厅服务。
+Overview	概览
+Team	团队
+Business	经营
+Expansion	扩建
+Reviews	评价
+Branches	分店
+Restaurant Workspace	餐厅工作台
+FriendOS · Management	FriendOS · 管理
+WORKSPACE	工作台
+ACTIVE RESTAURANT	当前餐厅
+Restaurant	餐厅
+Main branch	总店
+Dining room	用餐区
+Connects at	连接于
+tiles	格
+Selected	已选择
+Select	选择
+RESTAURANT EXPANSION	餐厅扩建
+Choose your next floor plan	选择下一个平面方案
+Compare every available footprint from 3 × 2 up to 20 × 8. Larger plans and later purchases cost more.	比较从 3 × 2 到 20 × 8 的所有可用面积。面积越大、购买越晚，价格越高。
+available funds	可用资金
+Extension side	扩建方向
+Depth	深度
+Price	价格
+Prices are unique for each size and increase after every completed expansion. Available placements protect occupied tiles and the entrance route.	每种尺寸价格不同，每完成一次扩建都会涨价。可用位置会避开已占用的地块和入口通道。
+Expansion can only be purchased during preparation.	只能在准备阶段购买扩建。
+Available placements	可用位置
+locations fit this size	个位置适合此尺寸
+No placement fits this size. Try a smaller footprint.	没有适合此尺寸的位置。试试更小的面积。
+Selected expansion	已选扩建
+Choose an available placement above.	请在上方选择一个可用位置。
+Purchase expansion	购买扩建
+Restaurant layout is not available yet.	餐厅布局暂不可用。
+Planned expansion	计划扩建
+Highlighted: planned expansion	高亮：计划扩建
+Select a placement to preview its exact footprint.	选择一个位置以预览其确切范围。
+Floor plan preview	平面图预览
+Restaurant floor plan with the selected expansion highlighted	高亮显示所选扩建的餐厅平面图
+Planned area	计划区域
+Other interior	其他室内
+No location? Try a smaller footprint.	没有位置？试试更小的面积。
+Wage	工资
+day	天
+Speed	速度
+Workflow	工作流程
+Change role	更改职位
+On shift	当班
+Off shift	休息
+Dismiss	解雇
+No employees yet.	还没有员工。
+Staff	员工
+Guest	客人
+Customer reviews will appear here.	顾客评价会显示在这里。
+Claimed	已领取
+Collect reward	领取奖励
+In progress	进行中
+RESTAURANT OPERATIONS	餐厅运营
+Your restaurant, at a glance	餐厅概况一目了然
+A clear view of today’s service, people and performance.	清楚查看今天的营业、员工和业绩。
+Customer rating	顾客评分
+Today’s overview	今日概览
+Closing	打烊
+Preparation & service	准备与营业
+Available funds	可用资金
+Shared restaurant balance	餐厅共享余额
+Team members	团队成员
+Active staff roster	在职员工名单
+Today’s sales	今日销售额
+Report updates after service	营业结束后更新报告
+Reputation	口碑
+Based on recent customer feedback	基于最近的顾客反馈
+Your team	你的团队
+Manage team →	管理团队 →
+Latest customer feedback	最新顾客反馈
+All reviews →	全部评价 →
+Stop / restart later	停止 / 稍后重启
+Workflow editor	工作流程编辑器
+Drag nodes by their header. Green = success / yes; red = failure / no.	拖动节点标题来移动。绿色 = 成功 / 是；红色 = 失败 / 否。
+Chef tip: start with Cook order. Connect its failure to Cook stock, then connect both Cook stock results back to Cook order. Cook stock now yields to pending orders.	厨师提示：从「做订单」开始。把它的失败连到「备菜」，再把「备菜」的两个结果都连回「做订单」。备菜现在会优先让位给待做订单。
+Close	关闭
+Starting node	起始节点
+Success / yes	成功 / 是
+Failure / no	失败 / 否
+Remove	移除
+Add node	添加节点
+Arrange nodes	整理节点
+Save workflow	保存工作流程
+Use default role	使用默认职位流程
+Maximum 64 nodes.	最多 64 个节点。
+Add a starting node first.	请先添加起始节点。
+PEOPLE & SCHEDULING	人员与排班
+Take care of your team	照顾好你的团队
+Review shifts, roles and hiring in one place.	在一处查看班次、职位和招聘。
+team members	名团队成员
+Current team	当前团队
+Role changes and departures take effect through the existing staff schedule.	职位变更和离职会按现有员工排班生效。
+Daily payroll: 	每日工资：
+Available candidates	可雇用的候选人
+Candidates available for this day	今天可雇用的候选人
+Hire	雇用
+Hiring unlocks on Day 5. Come back then.	第 5 天解锁招聘，到时再来吧。
+No candidates are available right now.	目前没有可雇用的候选人。
+Prep targets	备餐目标
+Chef preparation targets	厨师备餐目标
+Set how many unplated meals the chef keeps ready for each active menu item.	设置厨师为每个当前菜品预先备好多少份未装盘的餐品。
+Ingredient reserve	食材预留
+Units protected from standby preparation in FriendOS stock providers.	FriendOS 库存供应箱中不会被待机备餐使用的份数。
+Decrease ingredient reserve	减少食材预留
+Increase ingredient reserve	增加食材预留
+Ready meals	备好的餐品
+Decrease target	降低目标
+Increase target	提高目标
+No active main-course menu items are available.	没有可用的当前主菜。
+GUEST EXPERIENCE	客人体验
+Every visit tells a story	每次到访都有故事
+Read what guests loved and where you can improve.	看看客人喜欢什么，以及你可以改进的地方。
+Rating distribution	评分分布
+stars	星
+Restaurant reputation	餐厅口碑
+Recent reviews help shape guest expectations and restaurant performance.	近期评价会影响客人的期望和餐厅的表现。
+Guest reviews	客人评价
+Search reviews…	搜索评价…
+Verified visit	已验证到店
+found helpful	人觉得有用
+No reviews match this search.	没有符合搜索条件的评价。
+Local festival	本地节日
+Supplier delay	供应商延误
+Daily event	每日事件
+A supplier delay is affecting upcoming stock deliveries.	供应商延误正在影响即将到来的进货。
+A local event could bring more guests to your restaurant.	本地活动可能为你的餐厅带来更多客人。
+Sponsor the event	赞助活动
+Declined	已拒绝
+Expedite delivery	加急配送
+Wait	等待
+PERFORMANCE & FINANCE	业绩与财务
+Run a healthier business	让经营更健康
+Track daily results, goals and important operating decisions.	跟踪每日业绩、目标和重要的经营决策。
+Last service sales	上次营业销售额
+Revenue before expenses	扣除开支前的收入
+Net result	净收益
+After recorded operating costs	扣除已记录运营成本后
+Payroll	工资
+Last completed day	最近完成的一天
+Supply costs	进货成本
+Business goals	经营目标
+Daily objective	每日目标
+Weekly contract	每周合约
+Today’s operating decision	今日经营决策
+Pay to speed up delivery	付费加快配送
+Accept offer	接受
+Decline	拒绝
+No decision is waiting today.	今天没有待做的决策。
+Daily ledger	每日账本
+A history of sales and operating costs	销售额与运营成本记录
+DAY	天
+SALES	销售额
+ORDERS	订单
+PAYROLL	工资
+SUPPLIES	进货
+RATING	评分
+Completed days will appear here.	已完成的天数会显示在这里。
+MULTI-LOCATION	多门店
+One restaurant company, many locations	一家餐饮公司，多家门店
+Choose a location to manage or prepare a new branch.	选择要管理的门店，或筹备新分店。
+locations	家门店
+Your locations	你的门店
+Each branch stays within this save slot and company.	每家分店都属于当前存档槽和公司。
+Opened day 	开业天数 
+ACTIVE	当前
+NEARBY	附近
+Manage	管理
+Unavailable	不可用
+No branches found.	没有找到分店。
+Prepare a new branch	筹备新分店
+Select its menu and layout. The branch opens within the current company.	选择菜单和布局。分店将在当前公司内开业。
+Nearby branch · $500	附近分店 · $500
+Franchise · $1,500	加盟店 · $1,500
+ · available from day 16	 · 第 16 天起可用
+Optional map seed	地图种子（可选）
+Create branch	创建分店
+Blueprint purchases still need to be collected at their destination. Stock deliveries follow their own delivery schedule.	购买的蓝图仍需在目的地领取。进货按各自的配送时间送达。
+Restaurant expansion	餐厅扩建
+Add new usable floor space to your restaurant.	为餐厅增加新的可用面积。
+Expand restaurant	扩建餐厅
+Garden tiles and outdoor objects in the selected footprint will be cleared when you purchase.	购买后，所选范围内的花园地块和室外物体将被清除。
+WORKSPACE&nbsp; / &nbsp;PREFERENCES	工作台&nbsp; / &nbsp;偏好设置
+Preferences	偏好设置
+Set up FriendOS for the way you run your restaurant.	按你经营餐厅的方式设置 FriendOS。
+Saved to this restaurant	已保存到本餐厅
+Language	语言
+Choose the language used across FriendOS websites and apps.	选择 FriendOS 网站和应用使用的语言。
+Interface language	界面语言
+This preference is stored with the current restaurant.	此偏好随当前餐厅保存。
+Display	显示
+Choose how FriendOS appears while you play.	选择游戏时 FriendOS 的显示方式。
+Desktop view	桌面视图
+F10 restores the monitor view at any time.	随时按 F10 恢复显示器视图。
+Gameplay mode	玩法模式
+Choose the full FriendOS experience or only the first-person camera.	选择完整的 FriendOS 体验，或仅使用第一人称相机。
+First-person camera only	仅第一人称相机
+Change during preparation after staff leave. The host controls shared restaurant gameplay.	请在准备阶段、员工离开后更改。共享的餐厅玩法由主机控制。
+On	开
+Off	关
+Progression	进度
+Control how new equipment enters your restaurant.	控制新设备进入餐厅的方式。
+Purchase-only blueprints	仅购买获得蓝图
+When enabled, new equipment comes from purchases instead of random overnight offers.	开启后，新设备只能通过购买获得，夜间不再随机提供。
+Co-op access	联机权限
+Grant or revoke management access for connected guests.	为已连接的访客授予或收回管理权限。
+Player permissions	玩家权限
+Host controls apply to the current session and reset when it ends.	主机设置仅对当前会话有效，会话结束后重置。
+FriendOS · Restaurant preferences	FriendOS · 餐厅偏好设置
+Use monitor view	使用显示器视图
+Use full screen	使用全屏
+Price: low to high	价格：从低到高
+Name	名称
+Delivery branch	送货分店
+Total	合计
+ · Active	 · 当前
+
+# Game data objects added by the mod.
+[gdo]
+Staff Terminal	员工终端
+A friendly terminal for hiring staff.	用来招聘员工的友好终端。
+Staff wages	员工工资
+Daily wages paid to hired staff.	每天支付给已雇员工的工资。

@@ -1,0 +1,11 @@
+# Auto Open Envelopes (Scooom) — PreferenceSystem menu.
+@id 3807253908
+@name Auto Open Envelopes
+@author Scooom
+@assembly AutoOpenEnvelopes
+
+[menu]
+Auto Open Envelopes	自动拆信封
+Auto-open shop envelopes	自动拆开商店信封
+Auto-open granted appliances/plants	自动拆开赠送的家具/植物
+Auto-open granted ingredients	自动拆开赠送的食材

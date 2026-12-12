@@ -1,0 +1,15 @@
+# CountUp! (Swift, Nova & Penthilus) — PreferenceSystem menu.
+@id 2927654156
+@name CountUp!
+@author Swift, Nova & Penthilus (Workshop: Penthilus, Swift, rathena)
+@assembly CountUp
+
+[menu]
+CountUp!	CountUp! 计数器
+Counters	计数
+Counts remaining item splits.	显示物品剩余的份数。
+Counts remaining items in providers.	显示供应箱中剩余的物品数量。
+Counts remaining space in bins.	显示垃圾桶剩余的容量。
+Tweaks	微调
+Hides the portion/split icon on infinite items like Ketchup, Mustard, and Oil.	隐藏无限物品（如番茄酱、芥末酱、油）上的份数图标。
+Shows counts next to certain providers wtih colorblind labels.  May cause label overlaps.	在带色盲标签的部分供应箱旁显示数量。可能导致标签重叠。
